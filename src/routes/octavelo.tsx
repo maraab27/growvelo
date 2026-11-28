@@ -457,9 +457,6 @@ function OctaveloLandingPage() {
                 </span>
               </div>
             </div>
-
-          </div>
-        </div>
 {/* Limited Offer Tier Countdown */}
           {timeLeft && (
             <div className="mt-3.5 w-full rounded-2xl border border-red-500/25 bg-gradient-to-b from-[#1A090E]/90 to-[#0B0508]/95 p-3.5 shadow-[0_8px_25px_rgba(239,68,68,0.12)] backdrop-blur-md sm:p-4">
@@ -500,6 +497,9 @@ function OctaveloLandingPage() {
               </p>
             </div>
           )}
+          </div>
+        </div>
+
         {/* INTRODUCTION SECTION */}
         <div className="w-full max-w-4xl mx-auto mt-24 pt-16 border-t border-[#1E2230]">
           <div className="text-center mb-10">
