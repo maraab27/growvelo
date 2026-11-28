@@ -459,18 +459,22 @@ function OctaveloLandingPage() {
             </div>
 {/* Limited Offer Tier Countdown */}
           {timeLeft && (
-            <div className="mx-auto mt-3.5 w-full max-w-sm rounded-2xl border border-red-500/45 bg-gradient-to-b from-red-950/80 via-[#260911]/95 to-[#140509]/95 p-3.5 shadow-[0_8px_28px_rgba(239,68,68,0.22)] backdrop-blur-md sm:p-4">
-              <div className="mb-3 flex items-center justify-center gap-2 text-center">
+            <div className="relative mx-auto mt-3.5 w-full max-w-sm overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-b from-[#1A0B10]/80 via-[#0E070A]/90 to-[#070609]/95 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-xl lg:ml-auto lg:mr-0">
+              {/* সফট গ্লসি টপ হাইলাইট */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-300/35 to-transparent" />
+              <div className="pointer-events-none absolute -top-10 left-1/2 h-20 w-3/4 -translate-x-1/2 rounded-full bg-red-500/10 blur-2xl" />
+
+              <div className="relative mb-3 flex items-center justify-center gap-2 text-center">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
                 </span>
-                <span className="text-xs font-semibold tracking-wide text-red-100 sm:text-[13px]">
+                <span className="text-xs font-semibold tracking-wide text-zinc-100 sm:text-[13px]">
                   ৭০% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
                 </span>
               </div>
 
-              <div className="grid w-full grid-cols-4 gap-2">
+              <div className="relative grid w-full grid-cols-4 gap-2">
                 {[
                   { value: timeLeft.days, label: "দিন" },
                   { value: timeLeft.hours, label: "ঘণ্টা" },
@@ -479,19 +483,19 @@ function OctaveloLandingPage() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="flex flex-col items-center justify-center rounded-xl border border-red-500/30 bg-[#120408]/90 py-2 shadow-inner"
+                    className="flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
                   >
                     <span className="font-mono text-lg font-extrabold leading-none text-white sm:text-xl">
                       {toBn(item.value)}
                     </span>
-                    <span className="mt-1 text-[10px] font-medium text-red-200/80">
+                    <span className="mt-1 text-[10px] font-medium text-zinc-400">
                       {item.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-3 w-full border-b border-red-500/45 pb-2 text-center text-[13px] font-medium leading-snug text-red-100/90 sm:text-sm">
+              <p className="relative mt-3 text-center text-xs font-medium leading-snug text-zinc-300 sm:text-[13px]">
                 সময় শেষ হলে পরবর্তী ধাপের অফার মূল্য{" "}
                 <span className="font-bold text-red-400">২৭০ ৳</span> কার্যকর হবে
               </p>
