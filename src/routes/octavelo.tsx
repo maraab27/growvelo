@@ -462,43 +462,54 @@ function OctaveloLandingPage() {
         </div>
 {/* Limited Offer Tier Countdown */}
           {timeLeft && (
-            <div className="mt-4 w-full rounded-2xl border border-[#1E2230] bg-gradient-to-b from-[#0A0F1F]/90 to-[#060912]/95 p-4 shadow-[0_8px_30px_rgba(0,82,255,0.12)] backdrop-blur-md">
-              <div className="mb-3 flex items-center justify-center gap-2 text-center">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00F0FF] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00F0FF]" />
-                </span>
-                <span className="text-xs font-semibold tracking-wide text-zinc-200 sm:text-sm">
-                  ৭০% বিশেষ ছাড়ের বর্তমান ধাপ শেষ হতে বাকি
-                </span>
-              </div>
-
-              <div className="mx-auto grid max-w-sm grid-cols-4 gap-2 sm:gap-2.5">
-                {[
-                  { value: timeLeft.days, label: "দিন" },
-                  { value: timeLeft.hours, label: "ঘণ্টা" },
-                  { value: timeLeft.minutes, label: "মিনিট" },
-                  { value: timeLeft.seconds, label: "সেকেন্ড" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-[#050608]/90 py-2 shadow-inner"
-                  >
-                    <span className="font-mono text-lg font-extrabold leading-none text-white sm:text-2xl">
-                      {toBn(item.value)}
+            <div className="mx-auto mt-4 w-full max-w-2xl rounded-2xl border border-red-500/25 bg-gradient-to-b from-[#1A090E]/90 to-[#0B0508]/95 p-4 shadow-[0_8px_30px_rgba(239,68,68,0.12)] backdrop-blur-md md:bg-gradient-to-r md:px-6 md:py-4">
+              <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+                {/* লেখা (মোবাইলে ওপরে, পিসিতে বাম পাশে) */}
+                <div className="text-center md:text-left">
+                  <div className="flex items-center justify-center gap-2 md:justify-start">
+                    <span className="relative flex h-2 w-2 shrink-0">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
                     </span>
-                    <span className="mt-1 text-[10px] font-medium text-zinc-400 sm:text-[11px]">
-                      {item.label}
+                    <span className="text-xs font-semibold tracking-wide text-red-100 sm:text-sm">
+                      ৭০% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
                     </span>
                   </div>
-                ))}
-              </div>
 
-              <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
-                সময় শেষ হলে পরবর্তী ধাপের মূল্য{" "}
-                <span className="font-bold text-[#00F0FF]">২৭০ ৳</span> কার্যকর হবে{" "}
-                <span className="text-zinc-500">(রেগুলার মূল্য ৫০০ ৳)</span>
-              </p>
+                  <p className="mt-1.5 hidden text-xs leading-relaxed text-zinc-400 md:block">
+                    সময় শেষ হলে পরবর্তী ধাপের অফার মূল্য{" "}
+                    <span className="font-bold text-red-400">২৭০ ৳</span> কার্যকর হবে
+                  </p>
+                </div>
+
+                {/* টাইমার (মোবাইলে মাঝে, পিসিতে ডান পাশে) */}
+                <div className="grid w-full max-w-xs shrink-0 grid-cols-4 gap-2 md:w-auto md:gap-2.5">
+                  {[
+                    { value: timeLeft.days, label: "দিন" },
+                    { value: timeLeft.hours, label: "ঘণ্টা" },
+                    { value: timeLeft.minutes, label: "মিনিট" },
+                    { value: timeLeft.seconds, label: "সেকেন্ড" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex flex-col items-center justify-center rounded-xl border border-red-500/15 bg-[#090406]/90 px-2 py-2 shadow-inner md:min-w-[58px]"
+                    >
+                      <span className="font-mono text-lg font-extrabold leading-none text-white sm:text-xl">
+                        {toBn(item.value)}
+                      </span>
+                      <span className="mt-1 text-[10px] font-medium text-red-200/70 sm:text-[11px]">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* মোবাইলে টাইমারের ঠিক নিচে সাব-টেক্সট */}
+                <p className="text-center text-[11px] leading-relaxed text-zinc-400 md:hidden">
+                  সময় শেষ হলে পরবর্তী ধাপের অফার মূল্য{" "}
+                  <span className="font-bold text-red-400">২৭০ ৳</span> কার্যকর হবে
+                </p>
+              </div>
             </div>
           )}
         {/* INTRODUCTION SECTION */}
