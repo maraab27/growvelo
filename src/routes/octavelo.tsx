@@ -33,6 +33,40 @@ function OctaveloLandingPage() {
   const [openChapter, setOpenChapter] = useState<number | null>(null);
   const [wantBonus, setWantBonus] = useState(true);
   const [isPixelLoaded, setIsPixelLoaded] = useState(false);
+  // Tiered Offer Countdown (Target: 11 Dec 2026, 00:00 BDT)
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const targetTime = new Date("2026-12-11T00:00:00+06:00").getTime();
+
+    const updateTimer = () => {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        setTimeLeft(null);
+        return;
+      }
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+
+    updateTimer();
+    const timerId = setInterval(updateTimer, 1000);
+    return () => clearInterval(timerId);
+  }, []);
+
+  const toBn = (n: number) =>
+    String(n)
+      .padStart(2, "0")
+      .replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
 
   // Browser Tab Title Customization
   useEffect(() => {
@@ -426,7 +460,47 @@ function OctaveloLandingPage() {
 
           </div>
         </div>
+{/* Limited Offer Tier Countdown */}
+          {timeLeft && (
+            <div className="mt-4 w-full rounded-2xl border border-[#1E2230] bg-gradient-to-b from-[#0A0F1F]/90 to-[#060912]/95 p-4 shadow-[0_8px_30px_rgba(0,82,255,0.12)] backdrop-blur-md">
+              <div className="mb-3 flex items-center justify-center gap-2 text-center">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00F0FF] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00F0FF]" />
+                </span>
+                <span className="text-xs font-semibold tracking-wide text-zinc-200 sm:text-sm">
+                  ৭০% বিশেষ ছাড়ের বর্তমান ধাপ শেষ হতে বাকি
+                </span>
+              </div>
 
+              <div className="mx-auto grid max-w-sm grid-cols-4 gap-2 sm:gap-2.5">
+                {[
+                  { value: timeLeft.days, label: "দিন" },
+                  { value: timeLeft.hours, label: "ঘণ্টা" },
+                  { value: timeLeft.minutes, label: "মিনিট" },
+                  { value: timeLeft.seconds, label: "সেকেন্ড" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-[#050608]/90 py-2 shadow-inner"
+                  >
+                    <span className="font-mono text-lg font-extrabold leading-none text-white sm:text-2xl">
+                      {toBn(item.value)}
+                    </span>
+                    <span className="mt-1 text-[10px] font-medium text-zinc-400 sm:text-[11px]">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-400 sm:text-xs">
+                সময় শেষ হলে পরবর্তী ধাপের মূল্য{" "}
+                <span className="font-bold text-[#00F0FF]">২৭০ ৳</span> কার্যকর হবে{" "}
+                <span className="text-zinc-500">(রেগুলার মূল্য ৫০০ ৳)</span>
+              </p>
+            </div>
+          )}
         {/* INTRODUCTION SECTION */}
         <div className="w-full max-w-4xl mx-auto mt-24 pt-16 border-t border-[#1E2230]">
           <div className="text-center mb-10">
