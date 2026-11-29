@@ -1,4 +1,18 @@
 {
+  "rewrites": [
+    {
+      "source": "/ovpay/api/fn/:path*",
+      "destination": "https://rwyukqowwgauifisswpz.supabase.co/functions/v1/:path*"
+    },
+    {
+      "source": "/ovpay/api/img/:path*",
+      "destination": "https://rwyukqowwgauifisswpz.supabase.co/storage/v1/object/public/:path*"
+    },
+    {
+      "source": "/ovpay/:path*",
+      "destination": "https://checkout.growvelo.com/ovpay/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
