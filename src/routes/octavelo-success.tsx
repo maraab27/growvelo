@@ -71,17 +71,16 @@ function OctaveloSuccessPage() {
       // প্রাইভেট/ইনকগনিটো ব্রাউজারে localStorage ব্লক থাকলে যাতে পেজ ক্র্যাশ না করে
     }
 
-    if (!alreadyTracked) {
-      const eventOptions = invoiceId ? { eventID: invoiceId } : {};
+    if (invoiceId && !alreadyTracked) {
       (window as any).fbq(
         'track',
         'Purchase',
         {
-          value: 149.00,
+          value: 150.00,
           currency: 'BDT',
           content_name: 'Psychological Masterclass E-Book',
         },
-        eventOptions
+        { eventID: invoiceId }
       );
 
       try {
