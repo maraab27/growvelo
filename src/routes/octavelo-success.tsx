@@ -11,7 +11,7 @@ function OctaveloSuccessPage() {
   const coverUrl = "https://zqjgnoycsiwwcklapelt.supabase.co/storage/v1/object/public/octavelo-assets/Ecoverrr.webp";
   
   // Links
-  const pdfDownloadUrl = "https://drive.google.com/uc?export=download&id=1IENj2fMVU3l1l4X1gOAjO1UYxs1YW6lR"; 
+  const pdfDownloadUrl = "https://drive.google.com/file/d/1IENj2fMVU3l1l4X1gOAjO1UYxs1YW6lR/view"; 
   const telegramUrl = "https://t.me/+qhG2bNvc6sM0MjZl";
 
   // FACEBOOK PIXEL: Purchase Event Tracking (With LocalStorage & EventID Deduplication)
@@ -174,6 +174,8 @@ function OctaveloSuccessPage() {
             <div className="absolute -inset-0.5 bg-gradient-to-r from-[#0052FF] to-[#00F0FF] rounded-full blur opacity-30 group-hover:opacity-50 transition duration-500"></div>
             <a
               href={pdfDownloadUrl}
+              target="_blank"
+            rel="noopener noreferrer"
               className="relative w-full py-4 px-6 rounded-full bg-gradient-to-r from-[#0052FF] to-[#00F0FF] text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all border border-[#00F0FF]/30 shadow-[0_0_20px_rgba(0,240,255,0.4)]"
             >
               <Download className="w-5 h-5 sm:w-6 sm:h-6" />
