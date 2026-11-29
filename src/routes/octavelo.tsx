@@ -111,13 +111,20 @@ function OctaveloLandingPage() {
   const scrollToTOC = () => {
     document.getElementById('toc-section')?.scrollIntoView({ behavior: 'smooth' });
   };
-
+// পেমেন্ট পেজ থেকে Back চেপে ফিরলে লোডিং ও ক্রস বাটন রিসেট করা (bfcache fix)
+  useEffect(() => {
+    const handlePageShow = () => {
+      setIsLoading(false);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setApiError("");
 
-    if (!formData.fullName || !formData.email) {
-      setApiError("অনুগ্রহ করে আপনার নাম এবং ইমেইল দিন।");
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
+      setApiError("অনুগ্রহ করে আপনার নাম, ইমেইল এবং হোয়াটসঅ্যাপ নম্বর দিন।");
       return;
     }
 
@@ -759,7 +766,8 @@ function OctaveloLandingPage() {
               <div>
                 <input
                   type="tel"
-                  placeholder="হোয়াটসঅ্যাপ নম্বর (ঐচ্ছিক)"
+                  required
+                  placeholder="হোয়াটসঅ্যাপ নম্বর *"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   disabled={isLoading}
@@ -788,7 +796,7 @@ function OctaveloLandingPage() {
 
             <div className="mt-6 flex items-center justify-center gap-2 text-xs text-zinc-500 font-mono">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Secured by ZiniPay Gateway</span>
+              <span>Secured by OVPAY Gateway</span>
             </div>
           </div>
         </div>
