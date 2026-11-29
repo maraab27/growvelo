@@ -78,7 +78,7 @@ function OctaveloLandingPage() {
     phone: "",
   });
 
-  const ziniApiKey = "1a182d1372347e011ebf60b13ce854ce8afd59e46a768253";
+  const ziniApiKey = "ovk_eae166965ea64ea9bcfe6c959172e128be0ea326";
   const priceAmount = 149;
   
   const logoUrl = "https://zqjgnoycsiwwcklapelt.supabase.co/storage/v1/object/public/octavelo-assets/Octavelo.webp";
@@ -124,7 +124,7 @@ function OctaveloLandingPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("https://api.zinipay.com/v1/payment/create", {
+      const response = await fetch("https://rwyukqowwgauifisswpz.supabase.co/functions/v1/payment/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
