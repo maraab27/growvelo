@@ -508,7 +508,7 @@ function OctaveloLandingPage() {
        
 {/* COMPLETE VALUE PACK SECTION */}
       <div className="w-full max-w-4xl mx-auto mt-24">
-        <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+        <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-3.5 py-5 md:px-6 md:py-5 shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
           {/* গ্রাফিক্স ১: ওপর থেকে নামা ৩টি খুব হালকা স্পটলাইট বিম */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full opacity-45 blur-[2px]"
@@ -553,23 +553,23 @@ function OctaveloLandingPage() {
             <path d="M155 12 C116 32, 110 74, 62 108" stroke="#00F0FF" strokeOpacity="0.22" strokeWidth="1" />
           </svg>
 
-          {/* মেইন হেডলাইন ('ভূমিকা' ও 'কী বলছেন আমাদের শিক্ষার্থীরা?' এর হুবহু ফন্ট) + ছোট সাব-টাইটেল */}
-          <div className="relative text-center">
-            <h2 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+          {/* মেইন হেডলাইন + সাব-টাইটেল */}
+          <div className="relative text-center px-1">
+            <h2 className="text-[22px] md:text-2xl font-bold text-white leading-tight">
               আপনার কমপ্লিট ভ্যালু প্যাক
             </h2>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-zinc-400">
+            <p className="mt-1.5 md:mt-1 text-[13.5px] md:text-sm font-medium text-zinc-400">
               একসাথে আনলক হচ্ছে পুরো সাইকোলজি সিস্টেম
             </p>
-            <div className="mx-auto mt-2.5 h-px w-32 sm:w-44 bg-gradient-to-r from-transparent via-[#00F0FF]/30 to-transparent" />
+            <div className="mx-auto mt-3 md:mt-2.5 h-px w-36 md:w-44 bg-gradient-to-r from-transparent via-[#00F0FF]/30 to-transparent" />
           </div>
 
-          {/* ৩টি কম্প্যাক্ট গ্লসি কার্ড (চারপাশে সমান হালকা বর্ডার, ওপরের কড়া হাইলাইট ছাড়া) */}
-          <div className="relative mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-            {/* কার্ড ১: পূর্ণাঙ্গ ই-বুক (মোবাইলের ওপর খোলা ই-বুক SVG আইকন) */}
-            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
+          {/* ৩টি গ্লসি কার্ড (মোবাইলে বড় ও আরামদায়ক, ডেস্কটপে আগের মতোই কম্প্যাক্ট) */}
+          <div className="relative mt-5 md:mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-3">
+            {/* কার্ড ১: পূর্ণাঙ্গ ই-বুক */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-4 md:p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-3 md:gap-2.5">
+                <div className="flex h-10 w-10 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
                   <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
                     <defs>
                       <linearGradient id="vp-eb-screen" x1="22" y1="6" x2="22" y2="58" gradientUnits="userSpaceOnUse">
@@ -577,33 +577,30 @@ function OctaveloLandingPage() {
                         <stop offset="100%" stopColor="#85CEF2" />
                       </linearGradient>
                     </defs>
-                    {/* স্মার্টফোন বডি */}
                     <rect x="6" y="4" width="32" height="56" rx="6" fill="url(#vp-eb-screen)" stroke="#33354F" strokeWidth="3.2" />
                     <path d="M16 5.5H28L26.5 10H17.5L16 5.5Z" fill="#33354F" />
                     <rect x="14" y="54" width="16" height="2.6" rx="1.3" fill="#33354F" />
-                    {/* খোলা ই-বুক */}
                     <path d="M16 19.5L36 22.5V48L16 44.5V19.5Z" fill="#6AA5F8" />
                     <path d="M58 19.5L36 22.5V48L58 44.5V19.5Z" fill="#5A96F5" />
                     <path d="M21 15.5C27.5 15.5 32.5 17.5 36 20.5V46C32.5 43.2 27.5 41.5 21 41.5V15.5Z" fill="#F4F7FB" />
                     <path d="M51 15.5C44.5 15.5 39.5 17.5 36 20.5V46C39.5 43.2 44.5 41.5 51 41.5V15.5Z" fill="#E6EEF7" />
-                    {/* বইয়ের ভেতরের লাইন */}
                     <path d="M24.5 22.5L32.5 24.2M24.5 28.5L32.5 30.2M24.5 34.5L32.5 36.2" stroke="#33354F" strokeWidth="2.4" strokeLinecap="round" />
                     <path d="M47.5 22.5L39.5 24.2M47.5 28.5L39.5 30.2M47.5 34.5L39.5 36.2" stroke="#33354F" strokeWidth="2.4" strokeLinecap="round" />
                   </svg>
                 </div>
-                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
+                <h4 className="text-[15.5px] md:text-[14px] font-medium leading-snug text-white">
                   পূর্ণাঙ্গ ই-বুক (৮ অধ্যায়ের মাস্টারক্লাস)
                 </h4>
               </div>
-              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
+              <p className="mt-2.5 md:mt-2 text-[14.5px] md:text-[13px] font-normal leading-[1.7] md:leading-relaxed text-zinc-300">
                 মানুষের ইগো আর অবচেতন মন বুঝে নিজের কথা মানিয়ে নেওয়ার এবং সম্পর্ক অটুট রাখার পূর্ণাঙ্গ রোডম্যাপ।
               </p>
             </div>
 
-            {/* কার্ড ২: মেম্বার-অনলি টেলিগ্রাম ব্রিফিং (টেলিগ্রাম SVG আইকন) */}
-            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1.5">
+            {/* কার্ড ২: মেম্বার-অনলি টেলিগ্রাম ব্রিফিং */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-4 md:p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-3 md:gap-2.5">
+                <div className="flex h-10 w-10 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1.5">
                   <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
                     <defs>
                       <linearGradient id="vp-tg-bg" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
@@ -618,25 +615,23 @@ function OctaveloLandingPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
+                <h4 className="text-[15.5px] md:text-[14px] font-medium leading-snug text-white">
                   মেম্বার-অনলি টেলিগ্রাম ব্রিফিং
                 </h4>
               </div>
-              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
+              <p className="mt-2.5 md:mt-2 text-[14.5px] md:text-[13px] font-normal leading-[1.7] md:leading-relaxed text-zinc-300">
                 বই পড়া শেষ হলেও শেখা থামবে না, সপ্তাহে ৩ দিন নতুন রিয়েল-লাইফ সাইকোলজি লেসন, লেখা, অডিও এবং ভিডিও ফরম্যাটে।
               </p>
             </div>
 
-            {/* কার্ড ৩: ২-মিনিটের ইমারজেন্সি পকেট চিট শিট (হলুদ-সাদা চিট শিট SVG আইকন) */}
-            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
+            {/* কার্ড ৩: ২-মিনিটের ইমারজেন্সি পকেট চিট শিট */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-4 md:p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-3 md:gap-2.5">
+                <div className="flex h-10 w-10 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
                   <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
-                    {/* পেছনের হলুদ পাতা */}
                     <g transform="rotate(-17 24 38)">
                       <rect x="8" y="14" width="32" height="44" rx="4" fill="#F7DF3E" stroke="#111827" strokeWidth="2.8" />
                     </g>
-                    {/* সামনের সাদা চেকলিস্ট পাতা */}
                     <path
                       d="M23 5H46L57 16V46C57 48.2 55.2 50 53 50H23C20.8 50 19 48.2 19 46V9C19 6.8 20.8 5 23 5Z"
                       fill="#E9F0F6"
@@ -644,43 +639,39 @@ function OctaveloLandingPage() {
                       strokeWidth="2.8"
                       strokeLinejoin="round"
                     />
-                    {/* ওপরের ডান ভাঁজ করা কোণা */}
                     <path d="M46 5V13C46 14.7 47.3 16 49 16H57L46 5Z" fill="#4B4B55" stroke="#111827" strokeWidth="2.5" strokeLinejoin="round" />
-                    {/* ১ম সবুজ চেকবক্স ও লাইন */}
                     <rect x="25" y="13" width="9" height="9" rx="2" fill="#3CD089" stroke="#111827" strokeWidth="2" />
                     <path d="M27.3 17.5L28.9 19.1L31.9 16" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M38.5 15.5H43.5M38.5 20H46" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
-                    {/* ২য় বাদামি চেকবক্স ও লাইন */}
                     <rect x="25" y="25.5" width="9" height="9" rx="2" fill="#B67249" stroke="#111827" strokeWidth="2" />
                     <path d="M27.3 30L28.9 31.6L31.9 28.5" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M38.5 28H50.5M38.5 32.5H47" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
-                    {/* ৩য় কমলা চেকবক্স ও লাইন */}
                     <rect x="25" y="38" width="9" height="9" rx="2" fill="#F59E0B" stroke="#111827" strokeWidth="2" />
                     <path d="M27.3 42.5L28.9 44.1L31.9 41" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M38.5 40.5H50.5M38.5 45H46.5" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
                   </svg>
                 </div>
-                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
+                <h4 className="text-[15.5px] md:text-[14px] font-medium leading-snug text-white">
                   ২-মিনিটের ইমারজেন্সি পকেট চিট শিট
                 </h4>
               </div>
-              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
+              <p className="mt-2.5 md:mt-2 text-[14.5px] md:text-[13px] font-normal leading-[1.7] md:leading-relaxed text-zinc-300">
                 যেকোনো গুরুত্বপূর্ণ আলোচনা, নেগোসিয়েশন কিংবা কঠিন তর্কে নামার ঠিক আগে এক নজরে প্রস্তুতি নেওয়ার পকেট গাইড।
               </p>
             </div>
           </div>
 
-          {/* কম্প্যাক্ট বটম পিল */}
-          <div className="relative mt-3.5 flex justify-center">
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-center backdrop-blur-sm sm:rounded-full">
+          {/* বটম পিল (মোবাইলে বড় ও পরিচ্ছন্ন, ডেস্কটপে আগের মতোই) */}
+          <div className="relative mt-4 md:mt-3.5 flex justify-center">
+            <div className="inline-flex items-start md:items-center gap-2.5 md:gap-2 rounded-2xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 md:px-3.5 md:py-1.5 text-left md:text-center backdrop-blur-sm md:rounded-full">
               <svg
-                className="h-3.5 w-3.5 shrink-0 text-[#00F0FF]"
+                className="mt-0.5 md:mt-0 h-4 w-4 md:h-3.5 md:w-3.5 shrink-0 text-[#00F0FF]"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
                 <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
               </svg>
-              <p className="text-[11.5px] sm:text-xs font-medium leading-snug text-zinc-200">
+              <p className="text-[13px] md:text-xs font-medium leading-relaxed md:leading-snug text-zinc-200">
                 কোনো মাসিক সাবস্ক্রিপশন নেই, এক পেমেন্টেই বই, চিট শিট ও টেলিগ্রাম অ্যাক্সেস সব একসাথে।
               </p>
             </div>
