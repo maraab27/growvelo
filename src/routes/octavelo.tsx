@@ -448,66 +448,96 @@ function OctaveloLandingPage() {
               </div>
             </div>
 
-            <div className="w-full max-w-[340px] sm:max-w-[380px] bg-[#0A0C12]/90 backdrop-blur-md border border-amber-400/50 rounded-2xl p-3 sm:p-4 flex items-center gap-3.5 shadow-[0_0_20px_rgba(251,191,36,0.15)] relative overflow-hidden">
-              <div className="shrink-0 relative w-12 h-12 rounded-xl bg-[#050608] border border-[#1E2230] flex items-center justify-center overflow-hidden shadow-inner">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0052FF]/10 to-[#00F0FF]/5" />
-                <FolderOpen className="w-6 h-6 text-[#0052FF] absolute -translate-y-1" />
-                <FileText className="w-4 h-4 text-[#00F0FF] absolute translate-y-2 translate-x-2 rotate-12 drop-shadow-lg" />
-                <Sparkles className="w-2.5 h-2.5 text-amber-400 absolute top-1.5 right-1.5" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[10px] font-black tracking-wider text-amber-400 drop-shadow-[0_0_5px_rgba(251,191,36,0.5)] uppercase mb-0.5">
-                  <EditableText id="octavelo.urgency.badge">🎁 Limited Offer</EditableText>
-                </span>
-                <span className="text-xs sm:text-sm text-zinc-300 font-medium leading-snug">
-                  <EditableText id="octavelo.urgency.text">আজই বইটি সংগ্রহ করলে সাথে পাচ্ছেন এক্সক্লুসিভ '২-মিনিটের পকেট চিট শিট' সম্পূর্ণ ফ্রি!</EditableText>
-                </span>
-              </div>
-            </div>
-{/* Limited Offer Tier Countdown */}
-          {timeLeft && (
-            <div className="relative mx-auto mt-3.5 w-full max-w-sm overflow-hidden rounded-2xl border border-red-500/20 bg-gradient-to-b from-[#1A0B10]/80 via-[#0E070A]/90 to-[#070609]/95 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-xl lg:ml-auto lg:mr-0">
-              {/* সফট গ্লসি টপ হাইলাইট */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-300/35 to-transparent" />
-              <div className="pointer-events-none absolute -top-10 left-1/2 h-20 w-3/4 -translate-x-1/2 rounded-full bg-red-500/10 blur-2xl" />
+            {/* Complete Value Pack Card */}
+          <div className="relative w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-[#00F0FF]/25 bg-gradient-to-b from-[#0D162B]/90 via-[#080D1A]/95 to-[#050810]/95 p-4 text-left shadow-[0_14px_38px_rgba(0,82,255,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-5">
+            {/* গ্লসি টপ হাইলাইট ও অ্যাম্বিয়েন্ট গ্লো */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/70 to-transparent" />
+            <div className="pointer-events-none absolute -top-12 left-1/2 h-24 w-4/5 -translate-x-1/2 rounded-full bg-[#0052FF]/20 blur-2xl" />
 
-              <div className="relative mb-3 flex items-center justify-center gap-2 text-center">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+            {/* কার্ড হেডার */}
+            <div className="relative mb-3.5 border-b border-white/[0.08] pb-3">
+              <p className="text-[13px] font-bold leading-snug tracking-wide text-white sm:text-sm">
+                আপনার কমপ্লিট ভ্যালু প্যাক —{" "}
+                <span className="bg-gradient-to-r from-[#38BDF8] to-[#00F0FF] bg-clip-text text-transparent">
+                  একসাথে আনলক হচ্ছে পুরো সাইকোলজি সিস্টেম
                 </span>
-                <span className="text-xs font-semibold tracking-wide text-zinc-100 sm:text-[13px]">
-                  ৬৩% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
-                </span>
-              </div>
-
-              <div className="relative grid w-full grid-cols-4 gap-2">
-                {[
-                  { value: timeLeft.days, label: "দিন" },
-                  { value: timeLeft.hours, label: "ঘণ্টা" },
-                  { value: timeLeft.minutes, label: "মিনিট" },
-                  { value: timeLeft.seconds, label: "সেকেন্ড" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
-                  >
-                    <span className="font-mono text-lg font-extrabold leading-none text-white sm:text-xl">
-                      {toBn(item.value)}
-                    </span>
-                    <span className="mt-1 text-[10px] font-medium text-zinc-400">
-                      {item.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <p className="relative mt-3 text-center text-xs font-medium leading-snug text-zinc-300 sm:text-[13px]">
-                সময় শেষ হলে পরবর্তী ধাপের অফার মূল্য{" "}
-                <span className="font-bold text-red-400">২৭০ ৳</span> কার্যকর হবে
               </p>
             </div>
-          )}
+
+            {/* ৩টি ভ্যালু পয়েন্ট */}
+            <div className="relative space-y-2.5">
+              {/* পয়েন্ট ১ */}
+              <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/15 text-[#00F0FF] shadow-[0_0_10px_rgba(0,240,255,0.25)]">
+                  <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </span>
+                <p className="text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  <span className="font-bold text-white">
+                    পূর্ণাঙ্গ ই-বুক (৮ অধ্যায়ের মাস্টারক্লাস):
+                  </span>{" "}
+                  মানুষের ইগো আর অবচেতন মন বুঝে নিজের কথা মানিয়ে নেওয়ার এবং সম্পর্ক অটুট রাখার পূর্ণাঙ্গ রোডম্যাপ।
+                </p>
+              </div>
+
+              {/* পয়েন্ট ২ */}
+              <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/15 text-[#00F0FF] shadow-[0_0_10px_rgba(0,240,255,0.25)]">
+                  <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </span>
+                <p className="text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  <span className="font-bold text-white">
+                    মেম্বার-অনলি টেলিগ্রাম ব্রিফিং:
+                  </span>{" "}
+                  বই পড়া শেষ হলেও শেখা থামবে না, সপ্তাহে ৩ দিন নতুন রিয়েল-লাইফ সাইকোলজি লেসন, লেখা, অডিও এবং ভিডিও ফরম্যাটে।
+                </p>
+              </div>
+
+              {/* পয়েন্ট ৩ */}
+              <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/15 text-[#00F0FF] shadow-[0_0_10px_rgba(0,240,255,0.25)]">
+                  <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </span>
+                <p className="text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                  <span className="font-bold text-white">
+                    ২-মিনিটের ইমারজেন্সি পকেট চিট শিট:
+                  </span>{" "}
+                  যেকোনো গুরুত্বপূর্ণ আলোচনা, নেগোসিয়েশন কিংবা কঠিন তর্কে নামার ঠিক আগে এক নজরে প্রস্তুতি নেওয়ার পকেট গাইড।
+                </p>
+              </div>
+            </div>
+
+            {/* বটম হাইলাইট ব্যাজ */}
+            <div className="relative mt-3.5 flex items-start gap-2 rounded-xl border border-amber-400/25 bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-[#0052FF]/10 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(251,191,36,0.2)]">
+              <svg
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+              <p className="text-[11.5px] font-semibold leading-snug text-amber-100/95 sm:text-xs">
+                কোনো মাসিক সাবস্ক্রিপশন নেই, এক পেমেন্টেই বই, চিট শিট ও টেলিগ্রাম অ্যাক্সেস সব একসাথে।
+              </p>
+            </div>
+          </div>
           </div>
         </div>
 
