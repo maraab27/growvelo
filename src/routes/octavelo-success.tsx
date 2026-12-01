@@ -76,7 +76,7 @@ function OctaveloSuccessPage() {
         'track',
         'Purchase',
         {
-          value: 150.00,
+          value: 185.00,
           currency: 'BDT',
           content_name: 'Psychological Masterclass E-Book',
         },
