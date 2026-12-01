@@ -119,6 +119,40 @@ function OctaveloLandingPage() {
     window.addEventListener("pageshow", handlePageShow);
     return () => window.removeEventListener("pageshow", handlePageShow);
   }, []);
+  // Tiered Offer Countdown (১০ জানুয়ারি ২০২৭, রাত ১১:৫৯:৫৯ পর্যন্ত)
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const targetTime = new Date("2027-01-10T23:59:59+06:00").getTime();
+
+    const updateTimer = () => {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        setTimeLeft(null);
+        return;
+      }
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+
+    updateTimer();
+    const timer = setInterval(updateTimer, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const toBn = (n: number) =>
+    String(n)
+      .padStart(2, "0")
+      .replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setApiError("");
