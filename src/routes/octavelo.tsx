@@ -572,7 +572,7 @@ function OctaveloLandingPage() {
               </p>
             </div>
 
-            {/* কার্ড ৩: ২-মিনিটের ইমারজেন্সি পকেট চিট শিট (হলুদ-সাদা চিট শিট SVG আইকন) */}
+            {/* কার্ড ৩: ২-মিনিট ইমারজেন্সি পকেট চিট শিট (হলুদ-সাদা চিট শিট SVG আইকন) */}
             <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
