@@ -452,158 +452,180 @@ function OctaveloLandingPage() {
           </div>
         </div>
 {/* COMPLETE VALUE PACK SECTION */}
-      <div className="w-full max-w-4xl mx-auto mt-12 sm:mt-14 font-bengali">
-        <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-4 py-6 sm:px-6 sm:py-7 shadow-[0_20px_55px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)]">
-          {/* গ্রাফিক্স ১: ওপর থেকে নামা ৩টি স্পটলাইট বিম (ক্লিয়ার গ্লাস কার্ডের পেছন দিয়ে সুন্দর দেখা যাবে) */}
+      <div className="w-full max-w-4xl mx-auto mt-8 sm:mt-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+          {/* গ্রাফিক্স ১: ওপর থেকে নামা ৩টি খুব হালকা স্পটলাইট বিম */}
           <svg
-            className="pointer-events-none absolute inset-0 h-full w-full blur-[2px]"
-            viewBox="0 0 800 380"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-45 blur-[2px]"
+            viewBox="0 0 800 320"
             preserveAspectRatio="none"
             fill="none"
           >
             <defs>
               <linearGradient id="vp-beam-side" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0052FF" stopOpacity="0.26" />
-                <stop offset="55%" stopColor="#00F0FF" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#0052FF" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#0052FF" stopOpacity="0.16" />
+                <stop offset="60%" stopColor="#00F0FF" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#0052FF" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="vp-beam-center" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.22" />
-                <stop offset="55%" stopColor="#0052FF" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#00F0FF" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.13" />
+                <stop offset="60%" stopColor="#0052FF" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#00F0FF" stopOpacity="0" />
               </linearGradient>
             </defs>
-            {/* বাম দিকের বিম (১ম কার্ডের পেছনে) */}
-            <polygon points="270,0 345,0 215,380 40,380" fill="url(#vp-beam-side)" />
-            {/* মাঝখানের বিম (২য় কার্ডের পেছনে) */}
-            <polygon points="362,0 438,0 475,380 325,380" fill="url(#vp-beam-center)" />
-            {/* ডান দিকের বিম (৩য় কার্ডের পেছনে) */}
-            <polygon points="455,0 530,0 760,380 585,380" fill="url(#vp-beam-side)" />
+            <polygon points="270,0 345,0 215,320 40,320" fill="url(#vp-beam-side)" />
+            <polygon points="362,0 438,0 475,320 325,320" fill="url(#vp-beam-center)" />
+            <polygon points="455,0 530,0 760,320 585,320" fill="url(#vp-beam-side)" />
           </svg>
 
-          {/* গ্রাফিক্স ২: ব্যাকগ্রাউন্ডের নিচের ও মাঝের সফট অ্যাটমোস্ফিয়ারিক গ্লো */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/45 to-transparent" />
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-44 w-3/4 rounded-full bg-[#0052FF]/15 blur-3xl" />
-          <div className="pointer-events-none absolute inset-x-0 -bottom-10 h-40 bg-gradient-to-t from-[#0052FF]/32 via-[#00F0FF]/14 to-transparent blur-2xl" />
-          <div className="pointer-events-none absolute inset-x-12 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/35 to-transparent" />
-
-          {/* গ্রাফিক্স ৩: ডান-নিচের আলোর স্ট্রিক ও স্পার্ক */}
+          {/* গ্রাফিক্স ২: হালকা ব্যাকগ্রাউন্ড গ্লো ও ডান-নিচের সফট স্ট্রিক */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 -bottom-10 h-28 bg-gradient-to-t from-[#0052FF]/15 via-[#00F0FF]/5 to-transparent blur-2xl" />
+          <div className="pointer-events-none absolute inset-x-16 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/20 to-transparent" />
           <svg
-            className="pointer-events-none absolute -bottom-2 -right-2 h-32 w-40 opacity-70"
+            className="pointer-events-none absolute -bottom-2 -right-2 h-24 w-32 opacity-30"
             viewBox="0 0 160 110"
             fill="none"
           >
             <defs>
               <linearGradient id="vp-wave" x1="160" y1="10" x2="40" y2="110" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.32" />
-                <stop offset="55%" stopColor="#0052FF" stopOpacity="0.2" />
+                <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.24" />
+                <stop offset="55%" stopColor="#0052FF" stopOpacity="0.14" />
                 <stop offset="100%" stopColor="#0052FF" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path d="M160 18 C122 36, 118 76, 72 110 L160 110 Z" fill="url(#vp-wave)" />
-            <path d="M155 12 C116 32, 110 74, 62 108" stroke="#00F0FF" strokeOpacity="0.3" strokeWidth="1" />
-            <circle cx="112" cy="42" r="1.5" fill="#00F0FF" fillOpacity="0.8" />
-            <circle cx="94" cy="68" r="1.2" fill="#38BDF8" fillOpacity="0.65" />
-            <circle cx="132" cy="24" r="1" fill="#FFFFFF" fillOpacity="0.55" />
+            <path d="M155 12 C116 32, 110 74, 62 108" stroke="#00F0FF" strokeOpacity="0.22" strokeWidth="1" />
           </svg>
 
-          {/* মেন হেডলাইন: ২ লাইনে সেন্টার্ড, ড্যাশ ছাড়া */}
+          {/* মেইন হেডলাইন ('ভূমিকা' ও 'কী বলছেন আমাদের শিক্ষার্থীরা?' এর হুবহু ফন্ট) + ছোট সাব-টাইটেল */}
           <div className="relative text-center">
-            <h2 className="flex flex-col items-center justify-center gap-0.5 text-lg sm:text-xl md:text-[22px] font-bold leading-[1.45] tracking-normal text-white drop-shadow-[0_4px_18px_rgba(0,240,255,0.16)]">
-              <span>আপনার কমপ্লিট ভ্যালু প্যাক</span>
-              <span>একসাথে আনলক হচ্ছে পুরো সাইকোলজি সিস্টেম</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+              আপনার কমপ্লিট ভ্যালু প্যাক
             </h2>
-
-            {/* সফট ও হালকা ডিভাইডার লাইন */}
-            <div className="relative mx-auto mt-3.5 h-px w-36 sm:w-48">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#00F0FF]/40 to-transparent" />
-              <div className="absolute -inset-y-0.5 inset-x-6 bg-gradient-to-r from-transparent via-[#0052FF]/25 to-transparent blur-[3px]" />
-            </div>
+            <p className="mt-1 text-xs sm:text-sm font-medium text-zinc-400">
+              একসাথে আনলক হচ্ছে পুরো সাইকোলজি সিস্টেম
+            </p>
+            <div className="mx-auto mt-2.5 h-px w-32 sm:w-44 bg-gradient-to-r from-transparent via-[#00F0FF]/30 to-transparent" />
           </div>
 
-          {/* ৩টি হাই-ট্রান্সপারেন্সি প্রিমিয়াম গ্লসি কার্ড (ব্যাকগ্রাউন্ড স্পষ্ট দেখা যাবে) */}
-          <div className="relative mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {/* কার্ড ১: পূর্ণাঙ্গ ই-বুক (ebook.png) */}
-            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.16] bg-gradient-to-b from-white/[0.08] via-white/[0.025] to-transparent p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.28),inset_0_-1px_10px_rgba(0,240,255,0.06)] backdrop-blur-[8px] transition-all duration-300 hover:border-[#00F0FF]/40 hover:from-white/[0.11]">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-              <div className="pointer-events-none absolute -top-12 -left-10 h-24 w-36 -rotate-12 rounded-full bg-white/[0.07] blur-xl" />
-
-              <div className="relative mb-3 flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.05] p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-sm">
-                  <img
-                    src="/ebook.png"
-                    alt="পূর্ণাঙ্গ ই-বুক"
-                    className="h-full w-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
-                  />
+          {/* ৩টি কম্প্যাক্ট গ্লসি কার্ড (চারপাশে সমান হালকা বর্ডার, ওপরের কড়া হাইলাইট ছাড়া) */}
+          <div className="relative mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+            {/* কার্ড ১: পূর্ণাঙ্গ ই-বুক (মোবাইলের ওপর খোলা ই-বুক SVG আইকন) */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
+                  <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="vp-eb-screen" x1="22" y1="6" x2="22" y2="58" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#2876CE" />
+                        <stop offset="100%" stopColor="#85CEF2" />
+                      </linearGradient>
+                    </defs>
+                    {/* স্মার্টফোন বডি */}
+                    <rect x="6" y="4" width="32" height="56" rx="6" fill="url(#vp-eb-screen)" stroke="#33354F" strokeWidth="3.2" />
+                    <path d="M16 5.5H28L26.5 10H17.5L16 5.5Z" fill="#33354F" />
+                    <rect x="14" y="54" width="16" height="2.6" rx="1.3" fill="#33354F" />
+                    {/* খোলা ই-বুক */}
+                    <path d="M16 19.5L36 22.5V48L16 44.5V19.5Z" fill="#6AA5F8" />
+                    <path d="M58 19.5L36 22.5V48L58 44.5V19.5Z" fill="#5A96F5" />
+                    <path d="M21 15.5C27.5 15.5 32.5 17.5 36 20.5V46C32.5 43.2 27.5 41.5 21 41.5V15.5Z" fill="#F4F7FB" />
+                    <path d="M51 15.5C44.5 15.5 39.5 17.5 36 20.5V46C39.5 43.2 44.5 41.5 51 41.5V15.5Z" fill="#E6EEF7" />
+                    {/* বইয়ের ভেতরের লাইন */}
+                    <path d="M24.5 22.5L32.5 24.2M24.5 28.5L32.5 30.2M24.5 34.5L32.5 36.2" stroke="#33354F" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M47.5 22.5L39.5 24.2M47.5 28.5L39.5 30.2M47.5 34.5L39.5 36.2" stroke="#33354F" strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-white/35">০১</span>
+                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                  পূর্ণাঙ্গ ই-বুক (৮ অধ্যায়ের মাস্টারক্লাস)
+                </h4>
               </div>
-              <h4 className="relative text-[14.5px] sm:text-[15px] font-bold leading-[1.45] tracking-normal text-white">
-                পূর্ণাঙ্গ ই-বুক (৮ অধ্যায়ের মাস্টারক্লাস)
-              </h4>
-              <p className="relative mt-1.5 text-[13px] sm:text-[13.5px] font-normal leading-[1.65] tracking-normal text-zinc-200/95">
+              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
                 মানুষের ইগো আর অবচেতন মন বুঝে নিজের কথা মানিয়ে নেওয়ার এবং সম্পর্ক অটুট রাখার পূর্ণাঙ্গ রোডম্যাপ।
               </p>
             </div>
 
-            {/* কার্ড ২: মেম্বার-অনলি টেলিগ্রাম ব্রিফিং (telegram.png) */}
-            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.16] bg-gradient-to-b from-white/[0.08] via-white/[0.025] to-transparent p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.28),inset_0_-1px_10px_rgba(0,240,255,0.06)] backdrop-blur-[8px] transition-all duration-300 hover:border-[#00F0FF]/40 hover:from-white/[0.11]">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-              <div className="pointer-events-none absolute -top-12 -left-10 h-24 w-36 -rotate-12 rounded-full bg-white/[0.07] blur-xl" />
-
-              <div className="relative mb-3 flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.05] p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-sm">
-                  <img
-                    src="/telegram.png"
-                    alt="টেলিগ্রাম ব্রিফিং"
-                    className="h-full w-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
-                  />
+            {/* কার্ড ২: মেম্বার-অনলি টেলিগ্রাম ব্রিফিং (টেলিগ্রাম SVG আইকন) */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1.5">
+                  <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="vp-tg-bg" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#26A5E4" />
+                        <stop offset="100%" stopColor="#0088CC" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#vp-tg-bg)" />
+                    <path
+                      d="M46.6 19.6L41.3 45.2C40.9 47 39.8 47.4 38.3 46.6L30 40.4L26 44.3C25.5 44.8 25.1 45.2 24.2 45.2L24.8 36.7L40.3 22.7C41 22.1 40.1 21.8 39.2 22.4L20.1 34.4L11.8 31.8C10 31.2 10 30 12.2 29.1L44.5 16.7C46 16.1 47.3 17 46.6 19.6Z"
+                      fill="#FFFFFF"
+                    />
+                  </svg>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-white/35">০২</span>
+                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                  মেম্বার-অনলি টেলিগ্রাম ব্রিফিং
+                </h4>
               </div>
-              <h4 className="relative text-[14.5px] sm:text-[15px] font-bold leading-[1.45] tracking-normal text-white">
-                মেম্বার-অনলি টেলিগ্রাম ব্রিফিং
-              </h4>
-              <p className="relative mt-1.5 text-[13px] sm:text-[13.5px] font-normal leading-[1.65] tracking-normal text-zinc-200/95">
+              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
                 বই পড়া শেষ হলেও শেখা থামবে না, সপ্তাহে ৩ দিন নতুন রিয়েল-লাইফ সাইকোলজি লেসন, লেখা, অডিও এবং ভিডিও ফরম্যাটে।
               </p>
             </div>
 
-            {/* কার্ড ৩: ২-মিনিটের ইমারজেন্সি পকেট চিট শিট (exam-mark-sheet.png) */}
-            <div className="group relative overflow-hidden rounded-2xl border border-white/[0.16] bg-gradient-to-b from-white/[0.08] via-white/[0.025] to-transparent p-4 text-left shadow-[0_10px_28px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.28),inset_0_-1px_10px_rgba(0,240,255,0.06)] backdrop-blur-[8px] transition-all duration-300 hover:border-[#00F0FF]/40 hover:from-white/[0.11]">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-              <div className="pointer-events-none absolute -top-12 -left-10 h-24 w-36 -rotate-12 rounded-full bg-white/[0.07] blur-xl" />
-
-              <div className="relative mb-3 flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.05] p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-sm">
-                  <img
-                    src="/exam-mark-sheet.png"
-                    alt="পকেট চিট শিট"
-                    className="h-full w-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
-                  />
+            {/* কার্ড ৩: ২-মিনিটের ইমারজেন্সি পকেট চিট শিট (হলুদ-সাদা চিট শিট SVG আইকন) */}
+            <div className="rounded-2xl border border-white/[0.11] bg-white/[0.03] p-3.5 text-left backdrop-blur-[6px] transition-colors duration-300 hover:border-white/[0.2] hover:bg-white/[0.05]">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] p-1">
+                  <svg className="h-full w-full" viewBox="0 0 64 64" fill="none">
+                    {/* পেছনের হলুদ পাতা */}
+                    <g transform="rotate(-17 24 38)">
+                      <rect x="8" y="14" width="32" height="44" rx="4" fill="#F7DF3E" stroke="#111827" strokeWidth="2.8" />
+                    </g>
+                    {/* সামনের সাদা চেকলিস্ট পাতা */}
+                    <path
+                      d="M23 5H46L57 16V46C57 48.2 55.2 50 53 50H23C20.8 50 19 48.2 19 46V9C19 6.8 20.8 5 23 5Z"
+                      fill="#E9F0F6"
+                      stroke="#111827"
+                      strokeWidth="2.8"
+                      strokeLinejoin="round"
+                    />
+                    {/* ওপরের ডান ভাঁজ করা কোণা */}
+                    <path d="M46 5V13C46 14.7 47.3 16 49 16H57L46 5Z" fill="#4B4B55" stroke="#111827" strokeWidth="2.5" strokeLinejoin="round" />
+                    {/* ১ম সবুজ চেকবক্স ও লাইন */}
+                    <rect x="25" y="13" width="9" height="9" rx="2" fill="#3CD089" stroke="#111827" strokeWidth="2" />
+                    <path d="M27.3 17.5L28.9 19.1L31.9 16" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M38.5 15.5H43.5M38.5 20H46" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
+                    {/* ২য় বাদামি চেকবক্স ও লাইন */}
+                    <rect x="25" y="25.5" width="9" height="9" rx="2" fill="#B67249" stroke="#111827" strokeWidth="2" />
+                    <path d="M27.3 30L28.9 31.6L31.9 28.5" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M38.5 28H50.5M38.5 32.5H47" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
+                    {/* ৩য় কমলা চেকবক্স ও লাইন */}
+                    <rect x="25" y="38" width="9" height="9" rx="2" fill="#F59E0B" stroke="#111827" strokeWidth="2" />
+                    <path d="M27.3 42.5L28.9 44.1L31.9 41" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M38.5 40.5H50.5M38.5 45H46.5" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-white/35">০৩</span>
+                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                  ২-মিনিটের ইমারজেন্সি পকেট চিট শিট
+                </h4>
               </div>
-              <h4 className="relative text-[14.5px] sm:text-[15px] font-bold leading-[1.45] tracking-normal text-white">
-                ২-মিনিটের ইমারজেন্সি পকেট চিট শিট
-              </h4>
-              <p className="relative mt-1.5 text-[13px] sm:text-[13.5px] font-normal leading-[1.65] tracking-normal text-zinc-200/95">
+              <p className="mt-2 text-[12.5px] sm:text-[13px] font-normal leading-relaxed text-zinc-300">
                 যেকোনো গুরুত্বপূর্ণ আলোচনা, নেগোসিয়েশন কিংবা কঠিন তর্কে নামার ঠিক আগে এক নজরে প্রস্তুতি নেওয়ার পকেট গাইড।
               </p>
             </div>
           </div>
 
-          {/* বটম ফ্রস্টেড গ্লাস পিল */}
-          <div className="relative mt-5 flex justify-center">
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/[0.14] bg-white/[0.04] px-4 py-2 text-center shadow-[0_0_24px_rgba(0,82,255,0.2),inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md sm:rounded-full">
+          {/* কম্প্যাক্ট বটম পিল */}
+          <div className="relative mt-3.5 flex justify-center">
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-center backdrop-blur-sm sm:rounded-full">
               <svg
-                className="h-3.5 w-3.5 shrink-0 text-[#00F0FF] drop-shadow-[0_0_6px_rgba(0,240,255,0.8)]"
+                className="h-3.5 w-3.5 shrink-0 text-[#00F0FF]"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
                 <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
               </svg>
-              <p className="text-[12px] sm:text-[12.5px] font-medium leading-snug text-zinc-100">
+              <p className="text-[11.5px] sm:text-xs font-medium leading-snug text-zinc-200">
                 কোনো মাসিক সাবস্ক্রিপশন নেই, এক পেমেন্টেই বই, চিট শিট ও টেলিগ্রাম অ্যাক্সেস সব একসাথে।
               </p>
             </div>
