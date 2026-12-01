@@ -451,6 +451,69 @@ function OctaveloLandingPage() {
             
           </div>
         </div>
+        {/* Modern Limited Offer Tier Countdown */}
+          {timeLeft && (
+            <div className="relative mt-4 w-full max-w-[340px] sm:max-w-[380px] overflow-hidden rounded-2xl border border-rose-500/25 bg-gradient-to-b from-[#180A10]/90 via-[#0D090F]/95 to-[#07090F]/95 p-4 shadow-[0_14px_38px_rgba(244,63,94,0.14),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl">
+              {/* সফট ক্রিমসন টপ হাইলাইট ও অ্যাম্বিয়েন্ট আর্জেন্সি গ্লো */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/70 to-transparent" />
+              <div className="pointer-events-none absolute -top-12 left-1/2 h-24 w-4/5 -translate-x-1/2 rounded-full bg-rose-600/20 blur-2xl" />
+              <div className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-rose-500/30 to-transparent" />
+
+              {/* হেডার: লাইভ পালসিং ডট + অফার টাইটেল */}
+              <div className="relative mb-3.5 flex items-center justify-center gap-2 text-center">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-80" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)]" />
+                </span>
+                <span className="text-xs sm:text-[13px] font-semibold tracking-wide text-rose-100/95">
+                  ৬৩% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
+                </span>
+              </div>
+
+              {/* ৪টি মডার্ন রিসেসড গ্লাস কাউন্টডাউন টাইলস */}
+              <div className="relative grid w-full grid-cols-4 gap-2">
+                {[
+                  { value: timeLeft.days, label: "দিন" },
+                  { value: timeLeft.hours, label: "ঘণ্টা" },
+                  { value: timeLeft.minutes, label: "মিনিট" },
+                  { value: timeLeft.seconds, label: "সেকেন্ড" },
+                ].map((item, idx) => (
+                  <div
+                    key={item.label}
+                    className={`relative flex flex-col items-center justify-center overflow-hidden rounded-xl border px-1 py-2.5 backdrop-blur-md ${
+                      idx === 3
+                        ? "border-rose-500/35 bg-gradient-to-b from-rose-500/[0.14] to-rose-950/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                        : "border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.015] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-lg sm:text-[21px] font-bold leading-none tabular-nums ${
+                        idx === 3
+                          ? "text-rose-300 drop-shadow-[0_0_10px_rgba(244,63,94,0.45)]"
+                          : "text-white"
+                      }`}
+                    >
+                      {toBn(item.value)}
+                    </span>
+                    <span className="mt-1.5 text-[10px] font-medium tracking-wide text-zinc-400">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* নিচের আর্জেন্সি প্রাইস নোটিশ বার */}
+              <div className="relative mt-3.5 flex items-center justify-center rounded-xl border border-rose-500/15 bg-rose-500/[0.06] px-3 py-2 text-center">
+                <p className="text-[11.5px] sm:text-xs font-medium leading-snug text-zinc-300">
+                  সময় শেষ হলে পরবর্তী ধাপের অফার মূল্য{" "}
+                  <span className="mx-0.5 inline-block rounded-md border border-rose-400/25 bg-rose-500/15 px-1.5 py-0.5 font-bold text-rose-300">
+                    ২৭০ ৳
+                  </span>{" "}
+                  কার্যকর হবে
+                </p>
+              </div>
+            </div>
+          )}
 {/* COMPLETE VALUE PACK SECTION */}
       <div className="w-full max-w-4xl mx-auto mt-24">
         <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
