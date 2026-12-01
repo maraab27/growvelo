@@ -431,7 +431,7 @@ function OctaveloLandingPage() {
                       </span>
                     </div>
                     <span className="px-3 py-1.5 rounded-full bg-[#f43f5e]/10 text-[#f43f5e] border border-[#f43f5e]/20 text-[11px] font-bold uppercase tracking-wider">
-                      <EditableText id="octavelo.discount">৭০% ছাড়</EditableText>
+                      <EditableText id="octavelo.discount">৬৩% ছাড়</EditableText>
                     </span>
                   </div>
 
@@ -477,7 +477,7 @@ function OctaveloLandingPage() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
                 </span>
                 <span className="text-xs font-semibold tracking-wide text-zinc-100 sm:text-[13px]">
-                  ৭০% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
+                  ৬৩% ছাড়ের বর্তমান অফারটি শেষ হতে বাকি
                 </span>
               </div>
 
@@ -723,7 +723,7 @@ function OctaveloLandingPage() {
             <div className="text-center mb-6 mt-2">
               <div className="inline-flex items-center justify-center gap-2 mb-1">
                 <span className="text-lg text-zinc-400 font-mono line-through decoration-[#f43f5e]/70 decoration-2">৫০০ ৳</span>
-                <span className="px-2 py-0.5 rounded bg-[#f43f5e] text-white text-[10px] font-bold uppercase tracking-wider">৭০% ছাড়</span>
+                <span className="px-2 py-0.5 rounded bg-[#f43f5e] text-white text-[10px] font-bold uppercase tracking-wider">৬৩% ছাড়</span>
               </div>
               <div className="text-4xl font-bold font-mono text-white mt-1">১৮৫ ৳</div>
               <h3 className="text-sm text-[#94A3B8] mt-2">
