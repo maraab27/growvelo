@@ -452,7 +452,7 @@ function OctaveloLandingPage() {
           </div>
         </div>
 {/* COMPLETE VALUE PACK SECTION */}
-      <div className="w-full max-w-4xl mx-auto mt-8 sm:mt-10">
+      <div className="w-full max-w-4xl mx-auto mt-24">
         <div className="relative overflow-hidden rounded-3xl border border-[#1E2230] bg-[#07090F] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
           {/* গ্রাফিক্স ১: ওপর থেকে নামা ৩টি খুব হালকা স্পটলাইট বিম */}
           <svg
@@ -500,7 +500,7 @@ function OctaveloLandingPage() {
 
           {/* মেইন হেডলাইন ('ভূমিকা' ও 'কী বলছেন আমাদের শিক্ষার্থীরা?' এর হুবহু ফন্ট) + ছোট সাব-টাইটেল */}
           <div className="relative text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-white leading-tight">
               আপনার কমপ্লিট ভ্যালু প্যাক
             </h2>
             <p className="mt-1 text-xs sm:text-sm font-medium text-zinc-400">
@@ -536,7 +536,7 @@ function OctaveloLandingPage() {
                     <path d="M47.5 22.5L39.5 24.2M47.5 28.5L39.5 30.2M47.5 34.5L39.5 36.2" stroke="#33354F" strokeWidth="2.4" strokeLinecap="round" />
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
                   পূর্ণাঙ্গ ই-বুক (৮ অধ্যায়ের মাস্টারক্লাস)
                 </h4>
               </div>
@@ -563,7 +563,7 @@ function OctaveloLandingPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
                   মেম্বার-অনলি টেলিগ্রাম ব্রিফিং
                 </h4>
               </div>
@@ -605,7 +605,7 @@ function OctaveloLandingPage() {
                     <path d="M38.5 40.5H50.5M38.5 45H46.5" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" />
                   </svg>
                 </div>
-                <h4 className="text-[14px] sm:text-[14.5px] font-bold leading-snug text-white">
+                <h4 className="text-[13.5px] sm:text-[14px] font-medium leading-snug text-white">
                   ২-মিনিটের ইমারজেন্সি পকেট চিট শিট
                 </h4>
               </div>
