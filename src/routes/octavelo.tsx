@@ -42,14 +42,13 @@ function OctaveloLandingPage() {
   } | null>(null);
 
   useEffect(() => {
-    const targetTime = new Date("2026-12-11T00:00:00+06:00").getTime();
+    const cycleMs = 3 * 24 * 60 * 60 * 1000; // ৩ দিনের অটো-রিসেট সাইকেল
+    const anchorTime = new Date("2026-12-10T21:55:00+06:00").getTime();
 
     const updateTimer = () => {
-      const diff = targetTime - Date.now();
-      if (diff <= 0) {
-        setTimeLeft(null);
-        return;
-      }
+      const elapsed = (((Date.now() - anchorTime) % cycleMs) + cycleMs) % cycleMs;
+      const diff = cycleMs - elapsed;
+
       setTimeLeft({
         days: Math.floor(diff / (1000 * 60 * 60 * 24)),
         hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
@@ -59,8 +58,8 @@ function OctaveloLandingPage() {
     };
 
     updateTimer();
-    const timerId = setInterval(updateTimer, 1000);
-    return () => clearInterval(timerId);
+    const timer = setInterval(updateTimer, 1000);
+    return () => clearInterval(timer);
   }, []);
 
   const toBn = (n: number) =>
