@@ -74,33 +74,35 @@ function OctaveloDemoSuccessPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#05060A] text-white antialiased selection:bg-[#0052FF]/40 selection:text-white">
-      {/* হিরো সেকশনের রিচ ব্লু-সায়ান ব্যাকগ্রাউন্ড গ্লো (কার্ড শুরুর আগেই স্মুথলি #05060A-এ মিশে যাবে যাতে টিকেট কাটআউট নিখুঁত দেখায়) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] overflow-hidden">
+      {/* হিরো সেকশনের এমারেল্ড-ব্লু স্যাটিসফ্যাকশন অ্যাটমোস্ফিয়ার (ভেরিফাইড ফিল + থিম ব্যালেন্স) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden sm:h-[620px]">
+        {/* শীর্ষে সূক্ষ্ম সবুজ ভেরিফাইড আভা */}
         <div
-          className="absolute -top-28 left-1/2 h-[500px] w-[1080px] -translate-x-1/2 rounded-full blur-[110px]"
+          className="absolute -top-24 left-1/2 h-[320px] w-[520px] -translate-x-1/2 rounded-full blur-[95px] sm:h-[360px] sm:w-[680px]"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 32%, rgba(0, 148, 255, 0.42) 0%, rgba(0, 82, 255, 0.26) 38%, rgba(0, 38, 130, 0.12) 62%, rgba(5, 6, 10, 0) 80%)",
+              "radial-gradient(ellipse at 50% 40%, rgba(16, 185, 129, 0.24) 0%, rgba(14, 165, 233, 0.16) 45%, rgba(5, 6, 10, 0) 75%)",
           }}
         />
+        {/* নিচে থিমের রিচ ইলেকট্রিক-ব্লু অ্যাটমোস্ফিয়ার */}
         <div
-          className="absolute top-[60px] left-1/2 h-[380px] w-[580px] -translate-x-1/2 rounded-full blur-[75px]"
+          className="absolute top-[56px] left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full blur-[110px] sm:h-[420px] sm:w-[1040px]"
           style={{
             background:
-              "radial-gradient(circle at 50% 28%, rgba(56, 189, 248, 0.26) 0%, rgba(0, 95, 255, 0.18) 38%, rgba(5, 6, 10, 0) 72%)",
+              "radial-gradient(ellipse at 50% 35%, rgba(0, 118, 255, 0.26) 0%, rgba(0, 62, 190, 0.14) 45%, rgba(5, 6, 10, 0) 76%)",
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#05060A] via-[#05060A]/90 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#05060A] via-[#05060A]/90 to-transparent" />
       </div>
 
       {/* মিনিমাল গ্লসি ফ্লোটিং টোস্ট */}
       {showToast && (
-        <div className="fixed bottom-28 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2 sm:bottom-6">
-          <div className="flex items-start gap-3 rounded-2xl border border-[#00F0FF]/30 bg-[#0A1020]/95 px-4 py-3.5 shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_26px_rgba(0,130,255,0.3)] backdrop-blur-2xl">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00F0FF]/15 text-[#00F0FF]">
+        <div className="fixed bottom-[104px] left-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 sm:bottom-6">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/30 bg-[#0A111D]/95 px-3.5 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:gap-3 sm:px-4 sm:py-3.5">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
               <Check className="h-3.5 w-3.5" />
             </span>
-            <p className="text-[13px] font-medium leading-relaxed tracking-normal text-zinc-100">
+            <p className="text-[12.5px] font-medium leading-relaxed tracking-normal text-zinc-100 sm:text-[13px]">
               ই-বুক ওপেন হচ্ছে! এবার আপনার ফ্রি আপডেট ও ২-মিনিটের চিট শিট নিতে নিচের কমিউনিটিতে যুক্ত হয়ে নিন।
             </p>
           </div>
@@ -108,10 +110,10 @@ function OctaveloDemoSuccessPage() {
       )}
 
       {/* ১. টপ নেভিগেশন বার */}
-      <header className="relative z-20 border-b border-white/[0.07] bg-[#05060A]/60 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <header className="relative z-20 border-b border-white/[0.07] bg-[#05060A]/65 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3 sm:px-6 sm:py-3.5">
           {/* পুরো ইমেজটাই গোল (ফুল সার্কুলার ক্রপ + রিম হাইলাইট) */}
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-white/25 shadow-[0_0_20px_rgba(56,189,248,0.28),0_0_0_1px_rgba(56,189,248,0.2)] sm:h-11 sm:w-11">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-white/25 shadow-[0_0_18px_rgba(56,189,248,0.25),0_0_0_1px_rgba(56,189,248,0.18)] sm:h-11 sm:w-11">
             <img
               src={logoUrl}
               alt="Octavelo"
@@ -125,11 +127,11 @@ function OctaveloDemoSuccessPage() {
             href={whatsappSupportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0F18]/80 px-3.5 py-2 text-[12.5px] font-medium tracking-wide text-zinc-100 shadow-[0_4px_20px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-all duration-300 hover:border-[#25D366]/45 hover:bg-[#0D1615]/90 hover:text-white hover:shadow-[0_0_22px_rgba(37,211,102,0.18),inset_0_1px_0_rgba(255,255,255,0.16)] active:scale-[0.98] sm:px-4 sm:text-[13px]"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0F18]/85 px-3 py-1.5 text-[12px] font-medium tracking-wide text-zinc-100 shadow-[0_4px_18px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-all duration-300 hover:border-[#25D366]/45 hover:bg-[#0D1615]/90 hover:text-white active:scale-[0.98] sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]"
           >
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#25D366] shadow-[0_0_10px_#25D366]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#25D366] shadow-[0_0_8px_#25D366] sm:h-2.5 sm:w-2.5" />
             </span>
 
             <span>Direct Support</span>
@@ -146,25 +148,33 @@ function OctaveloDemoSuccessPage() {
         </div>
       </header>
 
-      {/* মেইন কন্টেন্ট (মোবাইলে সম্পূর্ণ ফ্রোজেন বটম প্রগ্রেস বারের জন্য pb-36) */}
-      <main className="relative z-10 mx-auto max-w-3xl px-4 pb-36 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
-        {/* ২. হিরো সেকশন */}
+      {/* মেইন কন্টেন্ট — মোবাইলে দুই পাশে সুন্দর মার্জিন (px-5) ও ব্যালেন্সড টপ স্পেসিং */}
+      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-32 pt-9 sm:px-6 sm:pb-24 sm:pt-14">
+        {/* ২. হিরো সেকশন: তাৎক্ষণিক পেমেন্ট ভেরিফাইড ও স্যাটিসফ্যাকশন সিল */}
         <section className="mx-auto max-w-2xl text-center">
+          {/* ভেরিফাইড চেকমার্ক সিল (পেমেন্ট নিশ্চিত হওয়ার তাৎক্ষণিক ভিজ্যুয়াল ফিল) */}
+          <div className="relative mx-auto flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14">
+            <span className="pointer-events-none absolute -inset-3 rounded-full bg-emerald-500/20 blur-xl" />
+            <span className="pointer-events-none absolute -inset-1.5 rounded-full border border-emerald-400/20" />
+            <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400/35 via-emerald-500/25 to-emerald-700/30 shadow-[0_0_30px_rgba(16,185,129,0.4),inset_0_1px_2px_rgba(209,250,229,0.65)] backdrop-blur-xl sm:h-14 sm:w-14">
+              <Check className="h-6 w-6 stroke-[2.8] text-emerald-200 drop-shadow-[0_0_8px_rgba(52,211,153,0.85)] sm:h-7 sm:w-7" />
+            </div>
+          </div>
+
           {/* গ্লসি সবুজ ভেরিফাইড প্লেট (কম কার্ভ: rounded-[4px]) */}
-          <div className="relative inline-flex items-center gap-2 overflow-hidden rounded-[4px] border border-emerald-400/45 bg-gradient-to-b from-emerald-500/30 via-emerald-500/20 to-emerald-700/25 px-3.5 py-1.5 shadow-[0_0_26px_rgba(16,185,129,0.28),inset_0_1px_1px_rgba(167,243,208,0.4)] backdrop-blur-xl">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-200/75 to-transparent" />
-            <span className="relative flex h-2 w-2 shrink-0">
+          <div className="mt-4 inline-flex items-center gap-2 overflow-hidden rounded-[4px] border border-emerald-400/45 bg-gradient-to-b from-emerald-500/30 via-emerald-500/20 to-emerald-700/25 px-3 py-1.5 shadow-[0_0_24px_rgba(16,185,129,0.24),inset_0_1px_1px_rgba(167,243,208,0.4)] backdrop-blur-xl sm:px-3.5">
+            <span className="relative flex h-1.5 w-1.5 shrink-0 sm:h-2 sm:w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-80" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.95)]" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.95)] sm:h-2 sm:w-2" />
             </span>
-            <span className="relative text-[10.5px] font-bold tracking-[0.14em] text-emerald-100 uppercase sm:text-[11px]">
+            <span className="relative text-[9.5px] font-bold tracking-[0.13em] text-emerald-100 uppercase sm:text-[11px]">
               PAYMENT VERIFIED • ACCESS UNLOCKED
             </span>
           </div>
 
-          {/* বোল্ড ও লিডিং ইংলিশ মেইন হেডলাইন */}
+          {/* বোল্ড ও লিডিং ইংলিশ মেইন হেডলাইন (মোবাইলে চমৎকার ফিট হবে) */}
           <h1
-            className="mt-6 bg-gradient-to-b from-white via-white to-[#DCE6F5] bg-clip-text text-[34px] font-extrabold leading-[1.12] tracking-[-0.035em] text-transparent drop-shadow-[0_8px_32px_rgba(0,120,255,0.3)] sm:text-[52px] md:text-[56px]"
+            className="mt-4 bg-gradient-to-b from-white via-white to-[#DCE6F5] bg-clip-text text-[26px] font-extrabold leading-[1.16] tracking-[-0.03em] text-transparent drop-shadow-[0_6px_28px_rgba(0,120,255,0.26)] sm:mt-5 sm:text-[46px] md:text-[52px]"
             style={{
               fontFamily:
                 "'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
@@ -173,7 +183,7 @@ function OctaveloDemoSuccessPage() {
             You Made a Rare Choice
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[600px] text-[14.5px] font-normal leading-[1.9] tracking-normal text-[#B3BDD4] sm:text-[15.5px]">
+          <p className="mx-auto mt-3.5 max-w-[590px] text-[13.5px] font-normal leading-[1.82] tracking-normal text-[#B3BDD4] sm:mt-4 sm:text-[15px] sm:leading-[1.9]">
             পৃথিবীর ৯৯% মানুষ সারাজীবন শুধু আবেগ আর গলার জোরে তর্ক করে, আর দিনশেষে সম্পর্ক ও মানসিক শান্তি দুটোই হারায়। জীবনের সবচেয়ে গুরুত্বপূর্ণ কাজ হলো নিজেকে গড়ে তোলা, অথচ খুব কম মানুষই সেটার পেছনে সত্যিকারের গুরুত্ব দেয়। আজ নিজের ব্যক্তিত্ব গঠনে আপনি যে ছোট্ট বিনিয়োগটি করলেন, সেটিই আপনাকে চারপাশের সবার চেয়ে কয়েক ধাপ এগিয়ে রাখবে। আজকের এই সিদ্ধান্তের প্রভাব আপনি আগামী বহু বছর অনুভব করবেন, আর ভবিষ্যতের আপনি এর জন্য নিজেকেই ধন্যবাদ দেবেন।
           </p>
         </section>
@@ -326,119 +336,117 @@ function OctaveloDemoSuccessPage() {
           </div>
         </section>
 
-        {/* ৪. দুটি ইউনিক VIP টিকেট / রিসিট পাস কার্ড (রেফারেন্সের App Design & Dashboard স্টাইল) */}
-        <div className="mt-10 space-y-8 sm:mt-12">
+        {/* ৪. দুটি রিয়েল VIP ডিজিটাল পাস কার্ড */}
+        <div className="mt-8 space-y-6 sm:mt-11 sm:space-y-8">
           {/* =========================================================
-              টিকেট পাস ০১: ই-বুক ডাউনলোড (ডিপ কোবাল্ট-ব্লু গ্লসি টিকেট)
+              পাস ০১: ই-বুক ডিজিটাল অ্যাক্সেস পাস (মেটালিক কোবাল্ট-অবসিডিয়ান ফিনিশ)
              ========================================================= */}
           <section
             ref={step1Ref}
-            className="relative rounded-[26px] border border-[#3B82F6]/30 shadow-[0_20px_55px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(147,197,253,0.22)] transition-colors duration-300 hover:border-[#60A5FA]/45"
+            className="relative rounded-[20px] border border-[#60A5FA]/30 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(191,219,254,0.24)] transition-colors duration-300 hover:border-[#60A5FA]/45 sm:rounded-[26px]"
           >
-            {/* ক্লিপ করা গ্লসি কোবাল্ট-ব্লু ব্যাকগ্রাউন্ড লেয়ার (App Design রেফারেন্স গ্রেডিয়েন্ট) */}
+            {/* মেটালিক কোবাল্ট-ব্লু পাস বেস ও ফয়েল শিন */}
             <div
-              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px] sm:rounded-[26px]"
               style={{
                 background:
-                  "linear-gradient(145deg, #10204A 0%, #0A132C 45%, #070C1B 100%)",
+                  "linear-gradient(150deg, #0E1F47 0%, #091229 44%, #060B18 100%)",
               }}
             >
-              {/* ডায়াগোনাল সফট কোবাল্ট-সায়ান লাইট সুইপ */}
+              {/* ডায়াগোনাল মেটালিক লাইট রিফ্লেকশন */}
               <div
-                className="absolute -top-24 -left-16 h-72 w-96 rounded-full blur-3xl"
+                className="absolute -top-28 -left-20 h-64 w-80 rotate-12 rounded-full blur-3xl sm:h-72 sm:w-96"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(14, 165, 233, 0.14) 45%, transparent 72%)",
+                    "radial-gradient(circle, rgba(37, 99, 235, 0.36) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 72%)",
                 }}
               />
               <div
-                className="absolute -right-20 top-12 h-60 w-60 rounded-full blur-3xl"
+                className="absolute -right-16 top-16 h-48 w-48 rounded-full blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%)",
                 }}
               />
-              {/* ওপরের শার্প গ্লাস রিফ্লেকশন */}
-              <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#93C5FD]/60 to-transparent" />
+              {/* সূক্ষ্ম পাস টেক্সচার গ্রিড */}
+              <div
+                className="absolute inset-0 opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(191,219,254,0.7) 0.75px, transparent 0.75px)",
+                  backgroundSize: "18px 18px",
+                }}
+              />
+              {/* ওপরের মেটালিক রিম লাইন */}
+              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#93C5FD]/65 to-transparent" />
             </div>
 
-            {/* টিকেটের ওপরের মূল অংশ */}
-            <div className="relative z-10 px-6 pb-6 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
-              {/* মিনিমাল রিসিট / পাস টপ মেটা লাইন */}
-              <div className="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+            {/* পাসের ওপরের অংশ */}
+            <div className="relative z-10 px-4 pb-5 pt-4 sm:px-8 sm:pb-7 sm:pt-6">
+              {/* পাস হেডার স্ট্রিপ (বোর্ডিং পাস / অ্যাপল ওয়ালেট স্টাইল) */}
+              <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-3 sm:mb-6 sm:pb-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] sm:h-2 sm:w-2" />
                   <span
-                    className="text-[10.5px] font-semibold tracking-[0.16em] text-[#93C5FD] uppercase"
+                    className="text-[9.5px] font-semibold tracking-[0.16em] text-[#93C5FD] uppercase sm:text-[10.5px]"
                     style={{
                       fontFamily:
                         "'Inter', system-ui, -apple-system, sans-serif",
                     }}
                   >
-                    DIGITAL PASS • 01
+                    OCTAVELO • PASS 01
                   </span>
                 </div>
 
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] uppercase ${
+                  className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase sm:text-[10px] ${
                     step1Done
-                      ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
-                      : "border-[#38BDF8]/30 bg-[#0052FF]/20 text-[#BAE6FD]"
+                      ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
+                      : "border-emerald-400/30 bg-emerald-500/12 text-emerald-300"
                   }`}
                   style={{
                     fontFamily:
                       "'Inter', system-ui, -apple-system, sans-serif",
                   }}
                 >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      step1Done ? "bg-emerald-400" : "bg-[#38BDF8]"
-                    }`}
-                  />
-                  {step1Done ? "DOWNLOADED" : "READY TO CLAIM"}
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  {step1Done ? "CLAIMED" : "UNLOCKED"}
                 </span>
               </div>
 
-              {/* কভার + মূল কন্টেন্ট */}
-              <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8">
-                {/* বাম পাশে বইয়ের কভার */}
+              {/* কভার + মূল কন্টেন্ট (কোনো বাড়তি ওপরের বক্স ছাড়া ক্লিন ও ফোকাসড) */}
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-7">
+                {/* বইয়ের কভার (মোবাইলে ব্যালেন্সড সাইজ) */}
                 <div className="relative shrink-0">
                   <div className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#2563EB]/25 blur-xl" />
                   <img
                     src={coverUrl}
                     alt="তর্কে জেতার সাইকোলজি: দ্য আল্টিমেট মাস্টারক্লাস ই-বুক কভার"
-                    className="relative h-46 w-auto rounded-xl border border-white/[0.14] object-contain shadow-[0_14px_30px_rgba(0,0,0,0.45)] sm:h-50"
+                    className="relative h-[148px] w-auto rounded-xl border border-white/[0.16] object-contain shadow-[0_14px_28px_rgba(0,0,0,0.5)] sm:h-[196px]"
                   />
                 </div>
 
-                {/* ডান পাশে লেখা */}
+                {/* ডান পাশের টেক্সট */}
                 <div className="w-full flex-1 text-center sm:text-left">
-                  {/* ফুল-উইডথ স্ট্রিপ (মোবাইল ও পিসি দুটোতেই মাঝখানে অ্যালাইন, কম কার্ভ rounded-[6px]) */}
-                  <div className="w-full rounded-[6px] border border-[#60A5FA]/30 bg-[#071128]/65 px-3.5 py-2 text-center shadow-[inset_0_1px_0_rgba(147,197,253,0.18)] backdrop-blur-md">
-                    <span className="block text-[12px] font-medium leading-snug tracking-normal text-[#BAE6FD] sm:text-[12.5px]">
-                      আপনার পার্সোনাল কপি - লাইফটাইম ডিজিটাল অ্যাক্সেস
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 text-[20px] font-semibold leading-[1.4] tracking-normal text-white sm:text-[23px]">
+                  <h2 className="text-[17.5px] font-semibold leading-[1.38] tracking-normal text-white sm:text-[22px]">
                     আপনার ডিজিটাল কপিটি সংগ্রহ করুন
                   </h2>
 
-                  <p className="mt-2.5 text-[14px] font-normal leading-[1.85] tracking-normal text-[#B3C2DE] sm:text-[14.5px]">
+                  <p className="mt-2 text-[13px] font-normal leading-[1.78] tracking-normal text-[#B3C2DE] sm:mt-2.5 sm:text-[14.5px] sm:leading-[1.85]">
                     ‘তর্কে জেতার সাইকোলজি: দ্য আল্টিমেট মাস্টারক্লাস’ বইটির পূর্ণাঙ্গ সংস্করণ আপনার জন্য প্রস্তুত। নিচের বাটনে ক্লিক করে আপনার কপিটি ডাউনলোড করুন এবং শুরু করুন প্রথম অধ্যায়।
                   </p>
 
-                  {/* রেফারেন্স কার্ডের মতো স্লিক ইন-কার্ড স্ট্যাটাস বার */}
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-[#93C5FD]/85">
+                  {/* পাস মেটা স্ট্যাটাস লাইন */}
+                  <div className="mt-4 sm:mt-5">
+                    <div className="flex items-center justify-between text-[10px] font-medium text-[#93C5FD]/85 sm:text-[11px]">
                       <span
-                        className="tracking-[0.08em] uppercase"
+                        className="tracking-[0.1em] uppercase"
                         style={{
                           fontFamily:
                             "'Inter', system-ui, -apple-system, sans-serif",
                         }}
                       >
-                        ACCESS STATUS
+                        EDITION • FULL MASTERCLASS
                       </span>
                       <span
                         className={`font-semibold ${
@@ -449,7 +457,7 @@ function OctaveloDemoSuccessPage() {
                             "'Inter', system-ui, -apple-system, sans-serif",
                         }}
                       >
-                        {step1Done ? "100%" : "UNLOCKED"}
+                        {step1Done ? "100% READY" : "VERIFIED"}
                       </span>
                     </div>
                     <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
@@ -457,7 +465,7 @@ function OctaveloDemoSuccessPage() {
                         className={`h-full rounded-full transition-all duration-700 ${
                           step1Done
                             ? "w-full bg-gradient-to-r from-emerald-400 to-cyan-300 shadow-[0_0_10px_rgba(52,211,153,0.65)]"
-                            : "w-2/3 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#00F0FF] shadow-[0_0_10px_rgba(56,189,248,0.6)]"
+                            : "w-3/4 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-emerald-400 shadow-[0_0_10px_rgba(56,189,248,0.55)]"
                         }`}
                       />
                     </div>
@@ -466,48 +474,70 @@ function OctaveloDemoSuccessPage() {
               </div>
             </div>
 
-            {/* টিকেট কাটআউট (বাম-ডান অর্ধবৃত্তাকার নচ) ও ড্যাশড পারফোরেশন লাইন */}
+            {/* রিয়েল টিকেট পারফোরেশন লাইন ও দুই পাশের কাটআউট নচ */}
             <div className="relative z-20 flex items-center">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[15px] top-1/2 h-[28px] w-[28px] -translate-y-1/2 rounded-full border border-[#3B82F6]/30 bg-[#05060A]"
+                className="pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#60A5FA]/30 bg-[#05060A] sm:-left-[15px] sm:h-[28px] sm:w-[28px]"
                 style={{ clipPath: "inset(0 0 0 50%)" }}
               />
-              <div className="mx-5 w-full border-t border-dashed border-[#93C5FD]/22" />
+              <div className="mx-3.5 w-full border-t border-dashed border-[#93C5FD]/25 sm:mx-5" />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-[15px] top-1/2 h-[28px] w-[28px] -translate-y-1/2 rounded-full border border-[#3B82F6]/30 bg-[#05060A]"
+                className="pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#60A5FA]/30 bg-[#05060A] sm:-right-[15px] sm:h-[28px] sm:w-[28px]"
                 style={{ clipPath: "inset(0 50% 0 0)" }}
               />
             </div>
 
-            {/* টিকেটের নিচের অ্যাকশন স্টাব */}
-            <div className="relative z-10 rounded-b-[25px] bg-[#060B18]/60 px-6 py-5 sm:px-8 sm:py-6">
-              <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-                <div className="text-center sm:text-left">
-                  <p
-                    className="text-[10px] font-semibold tracking-[0.14em] text-[#7DD3FC]/75 uppercase"
-                    style={{
-                      fontFamily:
-                        "'Inter', system-ui, -apple-system, sans-serif",
-                    }}
-                  >
-                    VERIFIED RECEIPT STUB
-                  </p>
-                  <p className="mt-0.5 text-[12.5px] font-medium tracking-normal text-[#A8B6D0]">
-                    পূর্ণাঙ্গ ডিজিটাল সংস্করণ • ইনস্ট্যান্ট ডেলিভারি
+            {/* পাসের নিচের টিয়ার-অফ স্টাব (এখানেই আপনার বলা লেখাটি রিপ্লেস করা হয়েছে) */}
+            <div className="relative z-10 rounded-b-[19px] bg-[#050A17]/80 px-4 py-4 sm:rounded-b-[25px] sm:px-8 sm:py-5">
+              <div className="flex flex-col items-center justify-between gap-3.5 sm:flex-row sm:gap-5">
+                <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+                  <div className="flex items-center gap-2">
+                    {/* মিনিমাল রিয়েল পাস বারকোড অ্যাকসেন্ট */}
+                    <svg
+                      className="h-3.5 w-9 text-[#7DD3FC]/55"
+                      viewBox="0 0 44 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <rect x="0" y="1" width="2" height="14" rx="0.5" />
+                      <rect x="4" y="1" width="1" height="14" rx="0.5" />
+                      <rect x="7" y="1" width="3" height="14" rx="0.5" />
+                      <rect x="12" y="1" width="1.5" height="14" rx="0.5" />
+                      <rect x="15.5" y="1" width="1" height="14" rx="0.5" />
+                      <rect x="19" y="1" width="2.5" height="14" rx="0.5" />
+                      <rect x="23.5" y="1" width="1" height="14" rx="0.5" />
+                      <rect x="26.5" y="1" width="3" height="14" rx="0.5" />
+                      <rect x="31.5" y="1" width="1.5" height="14" rx="0.5" />
+                      <rect x="35" y="1" width="2" height="14" rx="0.5" />
+                      <rect x="39" y="1" width="1" height="14" rx="0.5" />
+                      <rect x="42" y="1" width="2" height="14" rx="0.5" />
+                    </svg>
+                    <span
+                      className="text-[9.5px] font-semibold tracking-[0.14em] text-[#7DD3FC]/80 uppercase sm:text-[10px]"
+                      style={{
+                        fontFamily:
+                          "'Inter', system-ui, -apple-system, sans-serif",
+                      }}
+                    >
+                      VERIFIED PASS STUB
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[12px] font-medium leading-snug tracking-normal text-[#CBD5E1] sm:text-[13px]">
+                    আপনার পার্সোনাল কপি - লাইফটাইম ডিজিটাল অ্যাক্সেস
                   </p>
                 </div>
 
-                {/* ক্রিস্প বোল্ড গ্লোয়িং ডাউনলোড বাটন (লেখার পেছনে কোনো কালো শ্যাডো ছাড়া) */}
+                {/* ক্রিস্প বোল্ড গ্লোয়িং ডাউনলোড বাটন */}
                 <div className="group relative w-full sm:w-auto">
-                  <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0052FF] via-[#0088FF] to-[#00D4FF] opacity-55 blur-lg transition-all duration-300 group-hover:opacity-85 group-hover:blur-xl" />
+                  <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0052FF] via-[#0088FF] to-[#00D4FF] opacity-50 blur-lg transition-all duration-300 group-hover:opacity-85 group-hover:blur-xl" />
                   <a
                     href={pdfDownloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleDownloadClick}
-                    className="relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#7DD3FC]/55 bg-gradient-to-r from-[#0047FF] via-[#006FFF] to-[#00A8FF] px-7 py-3.5 text-[15.5px] font-bold leading-none tracking-[0.015em] text-white shadow-[0_8px_28px_rgba(0,115,255,0.45),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:brightness-110 active:scale-[0.98] sm:min-w-[260px]"
+                    className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#7DD3FC]/55 bg-gradient-to-r from-[#0047FF] via-[#006FFF] to-[#00A8FF] px-5 py-3 text-[14px] font-bold leading-none tracking-[0.015em] text-white shadow-[0_8px_24px_rgba(0,115,255,0.42),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:brightness-110 active:scale-[0.98] sm:min-w-[240px] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[15px]"
                     style={{
                       fontFamily:
                         "'Hind Siliguri', 'Noto Sans Bengali', 'Inter', system-ui, sans-serif",
@@ -515,9 +545,9 @@ function OctaveloDemoSuccessPage() {
                   >
                     <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
                     {step1Done ? (
-                      <CheckCircle2 className="h-[18px] w-[18px] shrink-0 stroke-[2.4]" />
+                      <CheckCircle2 className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
                     ) : (
-                      <Download className="h-[18px] w-[18px] shrink-0 stroke-[2.4]" />
+                      <Download className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
                     )}
                     <span>
                       {step1Done
@@ -531,65 +561,72 @@ function OctaveloDemoSuccessPage() {
           </section>
 
           {/* =========================================================
-              টিকেট পাস ০২: প্রাইভেট টেলিগ্রাম কমিউনিটি (স্যফায়ার-ইন্ডিগো VIP টিকেট)
+              পাস ০২: প্রাইভেট টেলিগ্রাম VIP ইনভাইট পাস (ডিপ টিল-স্যাফায়ার মেটালিক ফিনিশ)
              ========================================================= */}
           <section
             ref={step2Ref}
-            className={`relative rounded-[26px] border transition-all duration-500 ${
+            className={`relative rounded-[20px] border transition-all duration-500 sm:rounded-[26px] ${
               focusStep2
-                ? "border-[#00F0FF]/65 shadow-[0_0_45px_rgba(0,185,255,0.24),inset_0_1px_0_rgba(186,230,253,0.3)]"
-                : "border-[#6366F1]/35 shadow-[0_20px_55px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(165,180,252,0.22)] hover:border-[#38BDF8]/50"
+                ? "border-[#00F0FF]/65 shadow-[0_0_40px_rgba(0,185,255,0.24),inset_0_1px_0_rgba(186,230,253,0.3)]"
+                : "border-[#38BDF8]/30 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(186,230,253,0.2)] hover:border-[#38BDF8]/45"
             }`}
           >
-            {/* ক্লিপ করা গ্লসি স্যাফায়ার-ইন্ডিগো ব্যাকগ্রাউন্ড লেয়ার (Dashboard রেফারেন্স গ্রেডিয়েন্ট + Octavelo থিম) */}
+            {/* মেটালিক ডিপ-সায়ান ও স্যাফায়ার ফয়েল ব্যাকগ্রাউন্ড */}
             <div
-              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[26px]"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[20px] sm:rounded-[26px]"
               style={{
                 background:
-                  "linear-gradient(145deg, #161A48 0%, #0E1331 46%, #070B1A 100%)",
+                  "linear-gradient(150deg, #0B203B 0%, #081327 46%, #060A15 100%)",
               }}
             >
-              {/* ডায়াগোনাল সফট ইন্ডিগো-সায়ান লাইট সুইপ */}
               <div
-                className="absolute -top-24 left-1/2 h-72 w-[480px] -translate-x-1/2 rounded-full blur-3xl"
+                className="absolute -top-24 left-1/2 h-60 w-[380px] -translate-x-1/2 rounded-full blur-3xl sm:h-68 sm:w-[460px]"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(79, 70, 229, 0.32) 0%, rgba(14, 165, 233, 0.16) 46%, transparent 74%)",
+                    "radial-gradient(ellipse at center, rgba(14, 165, 233, 0.3) 0%, rgba(0, 102, 255, 0.14) 48%, transparent 74%)",
                 }}
               />
               <div
-                className="absolute -left-16 bottom-8 h-52 w-52 rounded-full blur-3xl"
+                className="absolute -left-16 bottom-10 h-44 w-44 rounded-full blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(0, 180, 255, 0.14) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgba(20, 184, 166, 0.14) 0%, transparent 70%)",
                 }}
               />
-              {/* ওপরের শার্প গ্লাস রিফ্লেকশন */}
-              <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#A5B4FC]/60 to-transparent" />
+              {/* সূক্ষ্ম পাস টেক্সচার গ্রিড */}
+              <div
+                className="absolute inset-0 opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(rgba(186,230,253,0.7) 0.75px, transparent 0.75px)",
+                  backgroundSize: "18px 18px",
+                }}
+              />
+              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#7DD3FC]/65 to-transparent" />
             </div>
 
-            {/* টিকেটের ওপরের মূল অংশ */}
-            <div className="relative z-10 px-6 pb-6 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
-              {/* মিনিমাল রিসিট / পাস টপ মেটা লাইন */}
-              <div className="mb-6 flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+            {/* পাসের ওপরের মূল অংশ */}
+            <div className="relative z-10 px-4 pb-5 pt-4 sm:px-8 sm:pb-7 sm:pt-6">
+              {/* পাস হেডার স্ট্রিপ */}
+              <div className="mb-5 flex items-center justify-between border-b border-white/[0.08] pb-3 sm:mb-6 sm:pb-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF] sm:h-2 sm:w-2" />
                   <span
-                    className="text-[10.5px] font-semibold tracking-[0.16em] text-[#C7D2FE] uppercase"
+                    className="text-[9.5px] font-semibold tracking-[0.16em] text-[#7DD3FC] uppercase sm:text-[10.5px]"
                     style={{
                       fontFamily:
                         "'Inter', system-ui, -apple-system, sans-serif",
                     }}
                   >
-                    VIP INVITE PASS • 02
+                    VIP INVITE • PASS 02
                   </span>
                 </div>
 
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] uppercase ${
+                  className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] uppercase sm:text-[10px] ${
                     step2Done
-                      ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-300"
-                      : "border-[#818CF8]/35 bg-[#4F46E5]/20 text-[#C7D2FE]"
+                      ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
+                      : "border-[#38BDF8]/35 bg-[#0284C7]/20 text-[#BAE6FD]"
                   }`}
                   style={{
                     fontFamily:
@@ -607,62 +644,62 @@ function OctaveloDemoSuccessPage() {
 
               {/* সেন্টার্ড মিনিমাল টেলিগ্রাম আইকন ও শিরোনাম */}
               <div className="text-center">
-                <div className="relative mx-auto flex h-13 w-13 items-center justify-center">
-                  <div className="pointer-events-none absolute -inset-3 rounded-full bg-[#00B4FF]/25 blur-xl" />
-                  <div className="relative flex h-13 w-13 items-center justify-center rounded-2xl border border-[#7DD3FC]/45 bg-gradient-to-b from-[#1DB5FF] via-[#0094E8] to-[#006ACC] shadow-[0_0_24px_rgba(0,175,255,0.4),inset_0_1px_1px_rgba(255,255,255,0.5)]">
+                <div className="relative mx-auto flex h-11 w-11 items-center justify-center sm:h-12 sm:w-12">
+                  <div className="pointer-events-none absolute -inset-2.5 rounded-full bg-[#00B4FF]/25 blur-xl" />
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#7DD3FC]/45 bg-gradient-to-b from-[#1DB5FF] via-[#0094E8] to-[#006ACC] shadow-[0_0_22px_rgba(0,175,255,0.4),inset_0_1px_1px_rgba(255,255,255,0.5)] sm:h-12 sm:w-12 sm:rounded-2xl">
                     <Send className="h-5 w-5 -translate-x-0.5 translate-y-0.5 text-white" />
                   </div>
                 </div>
 
-                <h2 className="mx-auto mt-4 max-w-lg text-[21px] font-semibold leading-[1.35] tracking-normal text-white sm:text-[25px]">
+                <h2 className="mx-auto mt-3.5 max-w-lg text-[17.5px] font-semibold leading-[1.38] tracking-normal text-white sm:mt-4 sm:text-[23px]">
                   প্রাইভেট টেলিগ্রাম কমিউনিটিতে যুক্ত হোন
                 </h2>
-                <p className="mx-auto mt-2 max-w-md text-[14px] font-normal leading-[1.8] tracking-normal text-[#B3C0DC] sm:text-[14.5px]">
+                <p className="mx-auto mt-1.5 max-w-md text-[13px] font-normal leading-[1.75] tracking-normal text-[#B3C2DC] sm:mt-2 sm:text-[14.5px] sm:leading-[1.8]">
                   বইয়ের বাইরের ফ্রি আপডেট, পকেট চিট শিট ও নিয়মিত সাইকোলজি লেসন এখানেই আনলক করা আছে।
                 </p>
               </div>
 
-              {/* ৩টি বেনিফিট — মিনিমাল ও খোলামেলা ৩-কলাম স্ট্রিপ */}
-              <div className="mx-auto mt-6 grid max-w-2xl grid-cols-1 divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-[#070B1A]/45 text-center backdrop-blur-md sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                <div className="px-3.5 py-3.5 sm:py-4">
-                  <p className="text-[13.5px] font-semibold tracking-normal text-white">
+              {/* ৩টি বেনিফিট — মোবাইলে আঁটসাঁট ও পরিচ্ছন্ন, ডেস্কটপে ৩-কলাম স্ট্রিপ */}
+              <div className="mx-auto mt-5 grid max-w-2xl grid-cols-1 divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#060C1A]/55 text-center backdrop-blur-md sm:mt-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rounded-2xl">
+                <div className="px-3 py-2.5 sm:px-3.5 sm:py-4">
+                  <p className="text-[13px] font-semibold tracking-normal text-white sm:text-[13.5px]">
                     আজীবন ফ্রি আপডেট
                   </p>
-                  <p className="mt-1 text-[12px] leading-relaxed tracking-normal text-[#9FB0CE]">
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed tracking-normal text-[#9FB0CE] sm:mt-1 sm:text-[12px]">
                     নতুন অধ্যায় ও সংস্করণ সবার আগে
                   </p>
                 </div>
 
-                <div className="px-3.5 py-3.5 sm:py-4">
-                  <p className="text-[13.5px] font-semibold tracking-normal text-white">
+                <div className="px-3 py-2.5 sm:px-3.5 sm:py-4">
+                  <p className="text-[13px] font-semibold tracking-normal text-white sm:text-[13.5px]">
                     ২-মিনিটের চিট শিট
                   </p>
-                  <p className="mt-1 text-[12px] leading-relaxed tracking-normal text-[#9FB0CE]">
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed tracking-normal text-[#9FB0CE] sm:mt-1 sm:text-[12px]">
                     পিন পোস্টে রেডি পকেট গাইড
                   </p>
                 </div>
 
-                <div className="px-3.5 py-3.5 sm:py-4">
-                  <p className="text-[13.5px] font-semibold tracking-normal text-white">
+                <div className="px-3 py-2.5 sm:px-3.5 sm:py-4">
+                  <p className="text-[13px] font-semibold tracking-normal text-white sm:text-[13.5px]">
                     নিয়মিত MIND BRIEF
                   </p>
-                  <p className="mt-1 text-[12px] leading-relaxed tracking-normal text-[#9FB0CE]">
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed tracking-normal text-[#9FB0CE] sm:mt-1 sm:text-[12px]">
                     সাপ্তাহিক রিয়েল-লাইফ লেসন
                   </p>
                 </div>
               </div>
 
-              {/* রেফারেন্স কার্ডের মতো স্লিক ইন-কার্ড স্ট্যাটাস বার */}
-              <div className="mx-auto mt-5 max-w-2xl">
-                <div className="flex items-center justify-between text-[11px] font-medium text-[#C7D2FE]/80">
+              {/* পাস স্ট্যাটাস লাইন */}
+              <div className="mx-auto mt-4 max-w-2xl sm:mt-5">
+                <div className="flex items-center justify-between text-[10px] font-medium text-[#7DD3FC]/85 sm:text-[11px]">
                   <span
-                    className="tracking-[0.08em] uppercase"
+                    className="tracking-[0.1em] uppercase"
                     style={{
                       fontFamily:
                         "'Inter', system-ui, -apple-system, sans-serif",
                     }}
                   >
-                    INVITE AVAILABILITY
+                    INVITE STATUS
                   </span>
                   <span
                     className={`font-semibold ${
@@ -681,43 +718,43 @@ function OctaveloDemoSuccessPage() {
                     className={`h-full rounded-full transition-all duration-700 ${
                       step2Done
                         ? "w-full bg-gradient-to-r from-emerald-400 to-cyan-300 shadow-[0_0_10px_rgba(52,211,153,0.65)]"
-                        : "w-3/4 bg-gradient-to-r from-[#6366F1] via-[#38BDF8] to-[#00F0FF] shadow-[0_0_10px_rgba(99,102,241,0.65)]"
+                        : "w-3/4 bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#00F0FF] shadow-[0_0_10px_rgba(56,189,248,0.6)]"
                     }`}
                   />
                 </div>
               </div>
             </div>
 
-            {/* টিকেট কাটআউট (বাম-ডান অর্ধবৃত্তাকার নচ) ও ড্যাশড পারফোরেশন লাইন */}
+            {/* টিকেট পারফোরেশন লাইন ও দুই পাশের কাটআউট নচ */}
             <div className="relative z-20 flex items-center">
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -left-[15px] top-1/2 h-[28px] w-[28px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 ${
-                  focusStep2 ? "border-[#00F0FF]/65" : "border-[#6366F1]/35"
+                className={`pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 sm:-left-[15px] sm:h-[28px] sm:w-[28px] ${
+                  focusStep2 ? "border-[#00F0FF]/65" : "border-[#38BDF8]/30"
                 }`}
                 style={{ clipPath: "inset(0 0 0 50%)" }}
               />
-              <div className="mx-5 w-full border-t border-dashed border-[#A5B4FC]/25" />
+              <div className="mx-3.5 w-full border-t border-dashed border-[#7DD3FC]/25 sm:mx-5" />
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -right-[15px] top-1/2 h-[28px] w-[28px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 ${
-                  focusStep2 ? "border-[#00F0FF]/65" : "border-[#6366F1]/35"
+                className={`pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 sm:-right-[15px] sm:h-[28px] sm:w-[28px] ${
+                  focusStep2 ? "border-[#00F0FF]/65" : "border-[#38BDF8]/30"
                 }`}
                 style={{ clipPath: "inset(0 50% 0 0)" }}
               />
             </div>
 
-            {/* টিকেটের নিচের অ্যাকশন স্টাব */}
-            <div className="relative z-10 rounded-b-[25px] bg-[#060918]/65 px-6 py-5 sm:px-8 sm:py-6">
+            {/* পাসের নিচের টিয়ার-অফ স্টাব */}
+            <div className="relative z-10 rounded-b-[19px] bg-[#050A15]/80 px-4 py-4 sm:rounded-b-[25px] sm:px-8 sm:py-6">
               <div className="flex flex-col items-center">
                 <div className="group relative w-full sm:w-auto">
-                  <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0077CC] via-[#00A8E8] to-[#00D8FF] opacity-60 blur-lg transition-all duration-300 group-hover:opacity-95 group-hover:blur-xl" />
+                  <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0077CC] via-[#00A8E8] to-[#00D8FF] opacity-55 blur-lg transition-all duration-300 group-hover:opacity-90 group-hover:blur-xl" />
                   <a
                     href={telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleTelegramClick}
-                    className="relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[#BAE6FD]/55 bg-gradient-to-r from-[#0077CC] via-[#009EE0] to-[#00C8FF] px-8 py-3.5 text-[15.5px] font-bold leading-none tracking-[0.015em] text-white shadow-[0_8px_28px_rgba(0,180,255,0.45),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all duration-300 hover:brightness-110 active:scale-[0.98] sm:min-w-[320px]"
+                    className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#BAE6FD]/55 bg-gradient-to-r from-[#0077CC] via-[#009EE0] to-[#00C8FF] px-6 py-3 text-[14px] font-bold leading-none tracking-[0.015em] text-white shadow-[0_8px_24px_rgba(0,180,255,0.42),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all duration-300 hover:brightness-110 active:scale-[0.98] sm:min-w-[300px] sm:gap-2.5 sm:px-8 sm:py-3.5 sm:text-[15px]"
                     style={{
                       fontFamily:
                         "'Hind Siliguri', 'Noto Sans Bengali', 'Inter', system-ui, sans-serif",
@@ -725,16 +762,16 @@ function OctaveloDemoSuccessPage() {
                   >
                     <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/75 to-transparent" />
                     {step2Done ? (
-                      <CheckCircle2 className="h-[18px] w-[18px] shrink-0 stroke-[2.4]" />
+                      <CheckCircle2 className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
                     ) : (
-                      <Send className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
+                      <Send className="h-[16px] w-[16px] shrink-0 stroke-[2.4]" />
                     )}
                     <span>কমিউনিটিতে যুক্ত হোন</span>
-                    <ArrowUpRight className="h-[18px] w-[18px] shrink-0 stroke-[2.4]" />
+                    <ArrowUpRight className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
                   </a>
                 </div>
 
-                <p className="mt-3.5 max-w-md text-center text-[12px] leading-relaxed tracking-normal text-[#94A3B8]">
+                <p className="mt-3 max-w-md text-center text-[11.5px] leading-relaxed tracking-normal text-[#94A3B8] sm:mt-3.5 sm:text-[12px]">
                   পেজটি বন্ধ করলে এই এক্সক্লুসিভ ইনভাইট লিংকটি হারিয়ে যেতে পারে, তাই এখনই যুক্ত হয়ে নিন।
                 </p>
               </div>
@@ -743,22 +780,22 @@ function OctaveloDemoSuccessPage() {
         </div>
 
         {/* ফুটার */}
-        <footer className="mt-16 border-t border-white/[0.07] pt-8 text-center">
-          <p className="text-[12px] tracking-normal text-zinc-500">
+        <footer className="mt-12 border-t border-white/[0.07] pt-6 text-center sm:mt-16 sm:pt-8">
+          <p className="text-[11.5px] tracking-normal text-zinc-500 sm:text-[12px]">
             © {new Date().getFullYear()} Octavelo • VIP Onboarding Preview
           </p>
         </footer>
       </main>
 
-      {/* মোবাইল সম্পূর্ণ ফ্রোজেন বটম প্রগ্রেস বার (৩টি ধাপসহ সম্পূর্ণ তথ্য) */}
-      <div className="fixed inset-x-3 bottom-3 z-40 sm:hidden">
-        <div className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#090E1B]/95 px-3.5 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.85),0_0_24px_rgba(0,110,255,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl">
-          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/55 to-transparent" />
+      {/* মোবাইল সম্পূর্ণ ফ্রোজেন বটম প্রগ্রেস বার (স্ক্রিনের দুই পাশ থেকে সুন্দর গ্যাপ ও পরিচ্ছন্ন সাইজ) */}
+      <div className="fixed inset-x-4 bottom-3 z-40 sm:hidden">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#080D18]/95 px-3.5 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_22px_rgba(0,110,255,0.2),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl">
+          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/50 to-transparent" />
 
-          {/* ওপরের লাইন: ACCESS SETUP PROGRESS + পার্সেন্টেজ */}
+          {/* ওপরের লাইন */}
           <div className="flex items-center justify-between gap-2">
             <span
-              className="text-[9.5px] font-semibold tracking-[0.14em] text-zinc-300 uppercase"
+              className="text-[9px] font-semibold tracking-[0.14em] text-zinc-300 uppercase"
               style={{
                 fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
               }}
@@ -766,7 +803,7 @@ function OctaveloDemoSuccessPage() {
               ACCESS SETUP PROGRESS
             </span>
             <span
-              className={`text-[10.5px] font-bold tracking-[0.04em] ${
+              className={`text-[10px] font-bold tracking-[0.04em] ${
                 allDone ? "text-emerald-400" : "text-[#7DD3FC]"
               }`}
               style={{
@@ -781,8 +818,8 @@ function OctaveloDemoSuccessPage() {
             </span>
           </div>
 
-          {/* মাঝের লুমিনাস প্রগ্রেস ট্র্যাক */}
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+          {/* প্রগ্রেস বার */}
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
             <div
               className={`h-full rounded-full transition-all duration-700 ease-out ${
                 allDone
@@ -793,9 +830,9 @@ function OctaveloDemoSuccessPage() {
             />
           </div>
 
-          {/* নিচের লাইন: ৩টি সম্পূর্ণ ধাপ */}
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-            <div className="flex items-center justify-center gap-1 text-[10.5px] font-medium leading-none tracking-normal text-emerald-400">
+          {/* ৩টি সম্পূর্ণ ধাপ */}
+          <div className="mt-2 grid grid-cols-3 gap-1">
+            <div className="flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal text-emerald-400">
               <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
                 <Check className="h-2.5 w-2.5" />
               </span>
@@ -805,12 +842,12 @@ function OctaveloDemoSuccessPage() {
             <button
               type="button"
               onClick={scrollToStep1}
-              className={`flex items-center justify-center gap-1 text-[10.5px] font-medium leading-none tracking-normal transition-colors ${
+              className={`flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal transition-colors ${
                 step1Done ? "text-emerald-400" : "text-white"
               }`}
             >
               <span
-                className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold ${
+                className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[8.5px] font-semibold ${
                   step1Done
                     ? "bg-emerald-500/15 text-emerald-400"
                     : "bg-[#0052FF]/40 text-[#7DD3FC] ring-1 ring-[#00F0FF]/45"
@@ -824,7 +861,7 @@ function OctaveloDemoSuccessPage() {
             <button
               type="button"
               onClick={scrollToStep2}
-              className={`flex items-center justify-center gap-1 text-[10.5px] font-medium leading-none tracking-normal transition-colors ${
+              className={`flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal transition-colors ${
                 step2Done
                   ? "text-emerald-400"
                   : step1Done
@@ -833,7 +870,7 @@ function OctaveloDemoSuccessPage() {
               }`}
             >
               <span
-                className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold ${
+                className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[8.5px] font-semibold ${
                   step2Done
                     ? "bg-emerald-500/15 text-emerald-400"
                     : step1Done
