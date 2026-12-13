@@ -106,94 +106,32 @@ function OctaveloDemoSuccessPage() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
       </div>
 
-      {/* ২. নিচের এক-কালার (#05060A) ব্যাকগ্রাউন্ডে লাক্সারি মনোক্রোম সিল্ক-কনট্যুর প্যাটার্ন (মোবাইল ও পিসি দুই স্ক্রিনেই স্পষ্ট ও প্রিমিয়াম) */}
+      {/* ২. নিচের এক-কালার ডার্ক ব্যাকগ্রাউন্ডে কুল স্টিল-স্লেট ডায়মন্ড-মেশ টেক্সচার (সাদা ভাব ছাড়াই মোবাইল ও পিসি দুই স্ক্রিনে স্পষ্ট ভিজিবল) */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[435px] bottom-0 overflow-hidden sm:top-[485px]"
+        className="pointer-events-none absolute inset-x-0 top-[410px] bottom-0 overflow-hidden sm:top-[465px]"
         style={{
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.35) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.35) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 100%)",
         }}
       >
-        {/* সিমলেস রিপিটিং ফ্লোয়িং সিল্ক-কনট্যুর (Guilloché) ওয়েভ ও ডায়মন্ড মাইক্রো-গ্লিন্ট */}
-        <svg
-          className="absolute inset-0 h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern
-              id="obsidian-luxury-contours"
-              width="320"
-              height="240"
-              patternUnits="userSpaceOnUse"
-            >
-              {/* প্রাইমারি প্রবাহমান সিল্ক-কনট্যুর লাইন */}
-              <path
-                d="M 0 28 C 80 2, 120 2, 160 28 C 200 54, 240 54, 320 28"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.085)"
-                strokeWidth="1"
-              />
-              <path
-                d="M 0 68 C 80 38, 120 38, 160 68 C 200 98, 240 98, 320 68"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.055)"
-                strokeWidth="1"
-              />
-              <path
-                d="M 0 112 C 80 86, 120 86, 160 112 C 200 138, 240 138, 320 112"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.09)"
-                strokeWidth="1"
-              />
-              <path
-                d="M 0 156 C 80 126, 120 126, 160 156 C 200 186, 240 186, 320 156"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.05)"
-                strokeWidth="1"
-              />
-              <path
-                d="M 0 202 C 80 176, 120 176, 160 202 C 200 228, 240 228, 320 202"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.075)"
-                strokeWidth="1"
-              />
-
-              {/* বিপরীতমুখী সূক্ষ্ম ইন্টারলকিং ওয়েভ (হাই-এন্ড মেটাল ভল্ট টেক্সচার) */}
-              <path
-                d="M 0 92 C 80 124, 120 124, 160 92 C 200 60, 240 60, 320 92"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.045)"
-                strokeWidth="0.9"
-                strokeDasharray="3 5"
-              />
-              <path
-                d="M 0 212 C 80 244, 120 244, 160 212 C 200 180, 240 180, 320 212"
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.045)"
-                strokeWidth="0.9"
-                strokeDasharray="3 5"
-              />
-
-              {/* অতি সূক্ষ্ম প্লাটিনাম গ্লিন্ট বিন্দু (মোবাইল OLED স্ক্রিনে ক্রিস্প ডেপথ দেয়) */}
-              <circle cx="160" cy="28" r="1.2" fill="rgba(255, 255, 255, 0.18)" />
-              <circle cx="80" cy="112" r="1" fill="rgba(255, 255, 255, 0.14)" />
-              <circle cx="240" cy="156" r="1.2" fill="rgba(255, 255, 255, 0.16)" />
-              <circle cx="160" cy="202" r="1" fill="rgba(255, 255, 255, 0.14)" />
-            </pattern>
-          </defs>
-
-          <rect width="100%" height="100%" fill="url(#obsidian-luxury-contours)" />
-        </svg>
-
-        {/* কেন্দ্র বরাবর সূক্ষ্ম মনোক্রোম সিলভার শিন ও দুই পাশে সফট ডার্ক ভিনিয়েট (কোনো রঙ ছাড়াই লাক্সারি ৩ডি ডেপথ) */}
+        {/* টাইট ২২px ডায়াগোনাল ডায়মন্ড-ল্যাটিস: মোবাইলের সাইড মার্জিন ও কার্ডের মাঝের গ্যাপেও স্পষ্ট দেখা যাবে */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: [
+              "repeating-linear-gradient(45deg, rgba(120, 140, 168, 0.14) 0px, rgba(120, 140, 168, 0.14) 1px, transparent 1px, transparent 22px)",
+              "repeating-linear-gradient(-45deg, rgba(120, 140, 168, 0.14) 0px, rgba(120, 140, 168, 0.14) 1px, transparent 1px, transparent 22px)",
+            ].join(", "),
+          }}
+        />
+        {/* সূক্ষ্ম চারকোল-গ্রাফাইট ডেপথ ওয়াশ (কোনো সাইড ভিনিয়েট নেই, যাতে মোবাইলে ঢেকে না যায়) */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(85% 60% at 50% 35%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 45%, rgba(5, 6, 10, 0.65) 100%)",
+              "linear-gradient(180deg, rgba(5, 6, 10, 0.28) 0%, rgba(15, 20, 32, 0.18) 52%, rgba(5, 6, 10, 0.25) 100%)",
           }}
         />
       </div>
@@ -589,7 +527,7 @@ function OctaveloDemoSuccessPage() {
 
                 <div className="min-w-0 flex-1 text-left">
                   <h2 className="text-[15.5px] font-semibold leading-[1.36] tracking-normal text-white sm:text-[22px]">
-                    আপনার ডিজিটাল কপিটি সংগ্রহ করুন
+                    আপনার কপিটি সংগ্রহ করুন
                   </h2>
 
                   <p className="mt-1.5 text-[12px] font-normal leading-[1.7] tracking-normal text-[#B3C2DC] sm:mt-2.5 sm:text-[14.5px] sm:leading-[1.85]">
@@ -753,7 +691,6 @@ function OctaveloDemoSuccessPage() {
 
           {/* =========================================================
               পাস ০২: প্রাইভেট টেলিগ্রাম VIP ইনভাইট পাস
-              (মোবাইল ও পিসি দুটোতেই লোগো ওপরে + নতুন হেডলাইন ও বর্ণনা)
              ========================================================= */}
           <section
             ref={step2Ref}
@@ -965,7 +902,7 @@ function OctaveloDemoSuccessPage() {
               />
             </div>
 
-            {/* পাসের নিচের টিয়ার-অফ স্টাব */}
+            {/* পাসের নিচের টিয়ার-অফ স্টাব (নিচের লেখাটি সম্পূর্ণ বাদ দেওয়া হয়েছে) */}
             <div className="relative z-10 rounded-b-[21px] bg-[#040810]/88 px-4 py-5 sm:rounded-b-[25px] sm:px-8 sm:py-6">
               <div className="flex flex-col items-center">
                 <div className="group relative w-full sm:w-auto">
@@ -991,10 +928,6 @@ function OctaveloDemoSuccessPage() {
                     <ArrowUpRight className="h-[17px] w-[17px] shrink-0 stroke-[2.4]" />
                   </a>
                 </div>
-
-                <p className="mt-6 max-w-md text-center text-[11.5px] leading-relaxed tracking-normal text-[#94A3B8] sm:mt-7 sm:text-[12.5px]">
-                  পেজটি বন্ধ করলে এই এক্সক্লুসিভ ইনভাইট লিংকটি হারিয়ে যেতে পারে, তাই এখনই যুক্ত হয়ে নিন।
-                </p>
               </div>
             </div>
           </section>
@@ -1007,7 +940,6 @@ function OctaveloDemoSuccessPage() {
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080A10]/90 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-5 sm:py-4">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-            {/* টপ স্লিম লাইন: লোগো + আমাদের সাথে সংযুক্ত থাকুন */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/20">
@@ -1032,7 +964,6 @@ function OctaveloDemoSuccessPage() {
               </span>
             </div>
 
-            {/* ৪টি স্লিম হরিজন্টাল সোশ্যাল পিল */}
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {/* ১. ফেসবুক পেজ */}
               <a
