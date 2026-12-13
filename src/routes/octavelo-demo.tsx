@@ -37,133 +37,44 @@ function OctaveloDemoSuccessPage() {
   const step1Ref = useRef<HTMLElement>(null);
   const step2Ref = useRef<HTMLElement>(null);
 
-  // ৩ডি প্যারালাক্স ও মাউস/স্ক্রল-রিঅ্যাক্টিভ মাইক্রো-ডট ব্যাকগ্রাউন্ড রেফস (৬০/১২০fps স্মুথ GPU মোশন)
-  const bgWrapperRef = useRef<HTMLDivElement>(null);
-  const dotLayer1Ref = useRef<HTMLDivElement>(null);
-  const dotLayer2Ref = useRef<HTMLDivElement>(null);
-  const spotlightMaskRef = useRef<HTMLDivElement>(null);
-  const spotlightDotsRef = useRef<HTMLDivElement>(null);
+  // সিঙ্গেল লেয়ার মাইক্রো-ডট স্ক্রল প্যারালাক্স (কোনো মাউস হোভার বা ডাবল লেয়ার ছাড়াই)
+  const dotLayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
     let isRunning = false;
-    let hasPointerMoved = false;
-
     let targetScrollY = window.scrollY;
     let currScrollY = window.scrollY;
 
-    let targetNormX = 0;
-    let targetNormY = 0;
-    let currNormX = 0;
-    let currNormY = 0;
-
-    let targetSpotX = window.innerWidth * 0.5;
-    let targetSpotY = 260;
-    let currSpotX = targetSpotX;
-    let currSpotY = targetSpotY;
-
-    const updateMobileScrollSpotlight = () => {
-      if (!bgWrapperRef.current || hasPointerMoved) return;
-      const rect = bgWrapperRef.current.getBoundingClientRect();
-      targetSpotX = rect.width * 0.5;
-      targetSpotY = Math.max(120, window.innerHeight * 0.54 - rect.top);
-    };
-
     const animate = () => {
-      currScrollY += (targetScrollY - currScrollY) * 0.1;
-      currNormX += (targetNormX - currNormX) * 0.08;
-      currNormY += (targetNormY - currNormY) * 0.08;
-      currSpotX += (targetSpotX - currSpotX) * 0.11;
-      currSpotY += (targetSpotY - currSpotY) * 0.11;
+      currScrollY += (targetScrollY - currScrollY) * 0.09;
 
-      // ইনফিনিট সিমলেস প্যারালাক্স (প্যাটার্ন সাইজের সাথে মিলে যাওয়ায় কখনোই ঝাঁকুনি বা গ্যাপ হবে না)
-      const layer1Y = -((currScrollY * 0.14) % 16) + currNormY * -10;
-      const layer1X = currNormX * -12;
+      // ৮px স্ট্যাগার্ড প্যাটার্নের সাথে সিমলেস লুপ স্ক্রল মুভমেন্ট
+      const offsetY = -((currScrollY * 0.22) % 8);
 
-      const layer2Y = -((currScrollY * 0.34) % 16) + currNormY * -24;
-      const layer2X = currNormX * -28;
-
-      const t1 = `translate3d(${layer1X.toFixed(2)}px, ${layer1Y.toFixed(2)}px, 0)`;
-      const t2 = `translate3d(${layer2X.toFixed(2)}px, ${layer2Y.toFixed(2)}px, 0)`;
-
-      if (dotLayer1Ref.current) {
-        dotLayer1Ref.current.style.transform = t1;
-      }
-      if (spotlightDotsRef.current) {
-        spotlightDotsRef.current.style.transform = t1;
-      }
-      if (dotLayer2Ref.current) {
-        dotLayer2Ref.current.style.transform = t2;
-      }
-      if (spotlightMaskRef.current) {
-        spotlightMaskRef.current.style.setProperty(
-          "--spot-x",
-          `${currSpotX.toFixed(1)}px`
-        );
-        spotlightMaskRef.current.style.setProperty(
-          "--spot-y",
-          `${currSpotY.toFixed(1)}px`
-        );
+      if (dotLayerRef.current) {
+        dotLayerRef.current.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
       }
 
-      const settled =
-        Math.abs(targetScrollY - currScrollY) < 0.08 &&
-        Math.abs(targetNormX - currNormX) < 0.001 &&
-        Math.abs(targetNormY - currNormY) < 0.001 &&
-        Math.abs(targetSpotX - currSpotX) < 0.3 &&
-        Math.abs(targetSpotY - currSpotY) < 0.3;
-
-      if (!settled) {
+      if (Math.abs(targetScrollY - currScrollY) > 0.08) {
         rafId = window.requestAnimationFrame(animate);
       } else {
         isRunning = false;
       }
     };
 
-    const startLoop = () => {
+    const handleScroll = () => {
+      targetScrollY = window.scrollY;
       if (!isRunning) {
         isRunning = true;
         rafId = window.requestAnimationFrame(animate);
       }
     };
 
-    const handleScroll = () => {
-      targetScrollY = window.scrollY;
-      updateMobileScrollSpotlight();
-      startLoop();
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      hasPointerMoved = true;
-      targetNormX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetNormY = (e.clientY / window.innerHeight - 0.5) * 2;
-
-      if (bgWrapperRef.current) {
-        const rect = bgWrapperRef.current.getBoundingClientRect();
-        targetSpotX = e.clientX - rect.left;
-        targetSpotY = e.clientY - rect.top;
-      }
-      startLoop();
-    };
-
-    const handleMouseLeave = () => {
-      targetNormX = 0;
-      targetNormY = 0;
-      startLoop();
-    };
-
-    updateMobileScrollSpotlight();
-    startLoop();
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
@@ -206,101 +117,57 @@ function OctaveloDemoSuccessPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#05060A] text-white antialiased selection:bg-[#22C55E]/35 selection:text-white">
-      {/* ১. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (সম্পূর্ণ অক্ষত — নিচে সরাসরি কালো #05060A-এ মিশে যাবে) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[470px] overflow-hidden sm:h-[520px]">
+      {/* ১. সিঙ্গেল লেয়ার কার্বন মাইক্রো-ডট ব্যাকগ্রাউন্ড (ওপরের সবুজের নিচ দিয়ে ধীরে ধীরে ০% থেকে ১০০% মিশে যাবে — কোনো কাট-লাইন ছাড়াই) */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 240px, rgba(0,0,0,0.22) 340px, rgba(0,0,0,0.7) 440px, rgba(0,0,0,1) 560px, rgba(0,0,0,1) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 240px, rgba(0,0,0,0.22) 340px, rgba(0,0,0,0.7) 440px, rgba(0,0,0,1) 560px, rgba(0,0,0,1) 100%)",
+        }}
+      >
+        <div className="absolute inset-0 opacity-95 sm:opacity-55">
+          <div
+            ref={dotLayerRef}
+            className="absolute -inset-y-12 inset-x-0 will-change-transform"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(210, 222, 238, 0.18) 0.9px, transparent 1.05px), radial-gradient(circle, rgba(210, 222, 238, 0.18) 0.9px, transparent 1.05px)",
+              backgroundSize: "8px 8px",
+              backgroundPosition: "0 0, 4px 4px",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* ২. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (কোনো সলিড কালো কাট-ব্যান্ড ছাড়াই প্রাকৃতিকভাবে ট্রান্সপারেন্ট হয়ে ডটের সাথে মিশে যাবে) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden sm:h-[620px]">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(125% 92% at 50% -8%, rgba(44, 178, 56, 0.56) 0%, rgba(22, 114, 34, 0.42) 34%, rgba(10, 48, 17, 0.22) 58%, rgba(5, 6, 10, 0) 84%)",
+              "radial-gradient(125% 86% at 50% -10%, rgba(44, 178, 56, 0.56) 0%, rgba(22, 114, 34, 0.40) 30%, rgba(10, 48, 17, 0.18) 54%, rgba(5, 6, 10, 0) 82%)",
           }}
         />
         <div
           className="absolute top-[52px] left-1/2 h-[220px] w-[300px] -translate-x-1/2 rounded-full blur-[65px] sm:top-[64px] sm:h-[260px] sm:w-[420px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(74, 222, 128, 0.36) 0%, rgba(22, 163, 74, 0.16) 52%, transparent 78%)",
+              "radial-gradient(circle, rgba(74, 222, 128, 0.36) 0%, rgba(22, 163, 74, 0.15) 50%, transparent 76%)",
           }}
         />
         <div
           className="absolute inset-0 opacity-75"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(167, 243, 208, 0.045) 0px, rgba(167, 243, 208, 0.045) 1px, transparent 1px, transparent 9px, rgba(0, 0, 0, 0.24) 9px, rgba(0, 0, 0, 0.24) 11px)",
+              "repeating-linear-gradient(90deg, rgba(167, 243, 208, 0.045) 0px, rgba(167, 243, 208, 0.045) 1px, transparent 1px, transparent 9px, rgba(0, 0, 0, 0.22) 9px, rgba(0, 0, 0, 0.22) 11px)",
             maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0) 88%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0) 78%)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 48%, rgba(0,0,0,0) 88%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0) 78%)",
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
-      </div>
-
-      {/* ২. রেফারেন্স স্টাইল ঘন কার্বন মাইক্রো-ডট ম্যাট্রিক্স + স্মুথ ৩ডি প্যারালাক্স ও মাউস/স্ক্রল ইলুমিনেশন */}
-      <div
-        ref={bgWrapperRef}
-        className="pointer-events-none absolute inset-x-0 top-[415px] bottom-0 overflow-hidden sm:top-[465px]"
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 11%, rgba(0,0,0,1) 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 11%, rgba(0,0,0,1) 100%)",
-        }}
-      >
-        {/* লেয়ার ১: প্রাইমারি ঘন স্ট্যাগার্ড কার্বন মাইক্রো-ডট (মোবাইলে স্পষ্ট, ডেস্কটপে ডার্ক ও সংযত) */}
-        <div className="absolute inset-0 opacity-95 sm:opacity-60">
-          <div
-            ref={dotLayer1Ref}
-            className="absolute -inset-x-14 -inset-y-12 will-change-transform"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(215, 224, 238, 0.16) 0.9px, transparent 1.05px), radial-gradient(circle, rgba(215, 224, 238, 0.16) 0.9px, transparent 1.05px)",
-              backgroundSize: "8px 8px",
-              backgroundPosition: "0 0, 4px 4px",
-            }}
-          />
-        </div>
-
-        {/* লেয়ার ২: ৩ডি ডেপথ প্যারালাক্স ডট ফিল্ড (স্ক্রল ও মাউসের সাথে ২.৪ গুণ দ্রুত সরে গভীরতা তৈরি করবে) */}
-        <div className="absolute inset-0 opacity-85 sm:opacity-55">
-          <div
-            ref={dotLayer2Ref}
-            className="absolute -inset-x-16 -inset-y-14 will-change-transform"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(226, 236, 250, 0.14) 1.15px, transparent 1.35px), radial-gradient(circle, rgba(226, 236, 250, 0.14) 1.15px, transparent 1.35px)",
-              backgroundSize: "16px 16px",
-              backgroundPosition: "0 0, 8px 8px",
-            }}
-          />
-        </div>
-
-        {/* লেয়ার ৩: ইন্টার‍্যাক্টিভ স্পটলাইট ডট রিফ্লেকশন (পিসিতে মাউস ফলো করবে, মোবাইলে স্ক্রলের সাথে গ্লাইড করবে) */}
-        <div
-          ref={spotlightMaskRef}
-          className="absolute inset-0 opacity-85 sm:opacity-95"
-          style={
-            {
-              "--spot-x": "50%",
-              "--spot-y": "260px",
-              maskImage:
-                "radial-gradient(290px circle at var(--spot-x) var(--spot-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0) 74%)",
-              WebkitMaskImage:
-                "radial-gradient(290px circle at var(--spot-x) var(--spot-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0) 74%)",
-            } as React.CSSProperties
-          }
-        >
-          <div
-            ref={spotlightDotsRef}
-            className="absolute -inset-x-14 -inset-y-12 will-change-transform"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(235, 245, 255, 0.36) 1px, transparent 1.15px), radial-gradient(circle, rgba(235, 245, 255, 0.36) 1px, transparent 1.15px)",
-              backgroundSize: "8px 8px",
-              backgroundPosition: "0 0, 4px 4px",
-            }}
-          />
-        </div>
       </div>
 
       {/* মিনিমাল গ্লসি ফ্লোটিং টোস্ট */}
