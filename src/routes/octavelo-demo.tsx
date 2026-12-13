@@ -37,7 +37,7 @@ function OctaveloDemoSuccessPage() {
   const step1Ref = useRef<HTMLElement>(null);
   const step2Ref = useRef<HTMLElement>(null);
 
-  // সিঙ্গেল লেয়ার মাইক্রো-ডট স্ক্রল প্যারালাক্স (কোনো মাউস হোভার বা ডাবল লেয়ার ছাড়াই)
+  // সিঙ্গেল লেয়ার মাইক্রো-ডট স্ক্রল প্যারালাক্স
   const dotLayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -116,58 +116,58 @@ function OctaveloDemoSuccessPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#05060A] text-white antialiased selection:bg-[#22C55E]/35 selection:text-white">
-      {/* ১. সিঙ্গেল লেয়ার কার্বন মাইক্রো-ডট ব্যাকগ্রাউন্ড (ওপরের সবুজের নিচ দিয়ে ধীরে ধীরে ০% থেকে ১০০% মিশে যাবে — কোনো কাট-লাইন ছাড়াই) */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 240px, rgba(0,0,0,0.22) 340px, rgba(0,0,0,0.7) 440px, rgba(0,0,0,1) 560px, rgba(0,0,0,1) 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 240px, rgba(0,0,0,0.22) 340px, rgba(0,0,0,0.7) 440px, rgba(0,0,0,1) 560px, rgba(0,0,0,1) 100%)",
-        }}
-      >
-        <div className="absolute inset-0 opacity-95 sm:opacity-55">
-          <div
-            ref={dotLayerRef}
-            className="absolute -inset-y-12 inset-x-0 will-change-transform"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(210, 222, 238, 0.18) 0.9px, transparent 1.05px), radial-gradient(circle, rgba(210, 222, 238, 0.18) 0.9px, transparent 1.05px)",
-              backgroundSize: "8px 8px",
-              backgroundPosition: "0 0, 4px 4px",
-            }}
-          />
-        </div>
-      </div>
-
-      {/* ২. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (কোনো সলিড কালো কাট-ব্যান্ড ছাড়াই প্রাকৃতিকভাবে ট্রান্সপারেন্ট হয়ে ডটের সাথে মিশে যাবে) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden sm:h-[620px]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-white antialiased selection:bg-[#22C55E]/35 selection:text-white">
+      {/* ১. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (সম্পূর্ণ উজ্জ্বল ও অক্ষত — বাংলা লেখার নিচে পিওর কালো #050505-এ স্মুথ ফেড) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden sm:h-[490px]">
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(125% 86% at 50% -10%, rgba(44, 178, 56, 0.56) 0%, rgba(22, 114, 34, 0.40) 30%, rgba(10, 48, 17, 0.18) 54%, rgba(5, 6, 10, 0) 82%)",
+              "radial-gradient(125% 92% at 50% -8%, rgba(44, 178, 56, 0.56) 0%, rgba(22, 114, 34, 0.42) 34%, rgba(10, 48, 17, 0.20) 58%, rgba(5, 5, 5, 0) 84%)",
           }}
         />
         <div
           className="absolute top-[52px] left-1/2 h-[220px] w-[300px] -translate-x-1/2 rounded-full blur-[65px] sm:top-[64px] sm:h-[260px] sm:w-[420px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(74, 222, 128, 0.36) 0%, rgba(22, 163, 74, 0.15) 50%, transparent 76%)",
+              "radial-gradient(circle, rgba(74, 222, 128, 0.36) 0%, rgba(22, 163, 74, 0.16) 52%, transparent 78%)",
           }}
         />
         <div
           className="absolute inset-0 opacity-75"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(167, 243, 208, 0.045) 0px, rgba(167, 243, 208, 0.045) 1px, transparent 1px, transparent 9px, rgba(0, 0, 0, 0.22) 9px, rgba(0, 0, 0, 0.22) 11px)",
+              "repeating-linear-gradient(90deg, rgba(167, 243, 208, 0.045) 0px, rgba(167, 243, 208, 0.045) 1px, transparent 1px, transparent 9px, rgba(0, 0, 0, 0.24) 9px, rgba(0, 0, 0, 0.24) 11px)",
             maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0) 78%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 82%)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0) 78%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 82%)",
           }}
         />
+      </div>
+
+      {/* ২. পিওর কার্বন-ব্ল্যাক মাইক্রো-ডট ম্যাট্রিক্স (বাংলা লেখা শেষ হয়ে প্রগ্রেস বারের শুরু থেকে স্মুথলি ফুটে উঠবে — কোনো নীলচে ভাব ছাড়াই) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[360px] bottom-0 overflow-hidden sm:top-[420px]"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 55px, rgba(0,0,0,0.85) 115px, rgba(0,0,0,1) 170px, rgba(0,0,0,1) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 55px, rgba(0,0,0,0.85) 115px, rgba(0,0,0,1) 170px, rgba(0,0,0,1) 100%)",
+        }}
+      >
+        <div className="absolute inset-0 opacity-90 sm:opacity-55">
+          <div
+            ref={dotLayerRef}
+            className="absolute -inset-y-12 inset-x-0 will-change-transform"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(220, 220, 220, 0.16) 0.9px, transparent 1.05px), radial-gradient(circle, rgba(220, 220, 220, 0.16) 0.9px, transparent 1.05px)",
+              backgroundSize: "8px 8px",
+              backgroundPosition: "0 0, 4px 4px",
+            }}
+          />
+        </div>
       </div>
 
       {/* মিনিমাল গ্লসি ফ্লোটিং টোস্ট */}
@@ -314,7 +314,7 @@ function OctaveloDemoSuccessPage() {
 
         {/* ডেস্কটপ সবুজ প্রগ্রেস বার */}
         <section className="mt-10 hidden sm:block">
-          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070C0B]/88 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070B09]/90 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/45 to-transparent" />
 
             <div className="flex items-center justify-between gap-5">
@@ -476,7 +476,7 @@ function OctaveloDemoSuccessPage() {
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px]"
               style={{
                 background:
-                  "linear-gradient(160deg, #091326 0%, #060B16 42%, #05060A 100%)",
+                  "linear-gradient(160deg, #091326 0%, #060B16 42%, #050505 100%)",
               }}
             >
               <div
@@ -643,13 +643,13 @@ function OctaveloDemoSuccessPage() {
             <div className="relative z-20 flex items-center">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#38BDF8]/28 bg-[#05060A] sm:-left-[15px] sm:h-[28px] sm:w-[28px]"
+                className="pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#38BDF8]/28 bg-[#050505] sm:-left-[15px] sm:h-[28px] sm:w-[28px]"
                 style={{ clipPath: "inset(0 0 0 50%)" }}
               />
               <div className="mx-3.5 w-full border-t border-dashed border-[#7DD3FC]/22 sm:mx-5" />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#38BDF8]/28 bg-[#05060A] sm:-right-[15px] sm:h-[28px] sm:w-[28px]"
+                className="pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border border-[#38BDF8]/28 bg-[#050505] sm:-right-[15px] sm:h-[28px] sm:w-[28px]"
                 style={{ clipPath: "inset(0 50% 0 0)" }}
               />
             </div>
@@ -738,7 +738,7 @@ function OctaveloDemoSuccessPage() {
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px]"
               style={{
                 background:
-                  "linear-gradient(160deg, #071726 0%, #060E18 42%, #05060A 100%)",
+                  "linear-gradient(160deg, #071726 0%, #060E18 42%, #050505 100%)",
               }}
             >
               <div
@@ -921,7 +921,7 @@ function OctaveloDemoSuccessPage() {
             <div className="relative z-20 flex items-center">
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 sm:-left-[15px] sm:h-[28px] sm:w-[28px] ${
+                className={`pointer-events-none absolute -left-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#050505] transition-colors duration-500 sm:-left-[15px] sm:h-[28px] sm:w-[28px] ${
                   focusStep2 ? "border-[#2AABEE]/70" : "border-[#2AABEE]/30"
                 }`}
                 style={{ clipPath: "inset(0 0 0 50%)" }}
@@ -929,7 +929,7 @@ function OctaveloDemoSuccessPage() {
               <div className="mx-3.5 w-full border-t border-dashed border-[#2AABEE]/28 sm:mx-5" />
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#05060A] transition-colors duration-500 sm:-right-[15px] sm:h-[28px] sm:w-[28px] ${
+                className={`pointer-events-none absolute -right-[11px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 rounded-full border bg-[#050505] transition-colors duration-500 sm:-right-[15px] sm:h-[28px] sm:w-[28px] ${
                   focusStep2 ? "border-[#2AABEE]/70" : "border-[#2AABEE]/30"
                 }`}
                 style={{ clipPath: "inset(0 50% 0 0)" }}
@@ -971,7 +971,7 @@ function OctaveloDemoSuccessPage() {
             কম্প্যাক্ট, স্লিম ও প্রফেশনাল মিনিমাল ফুটার
            ========================================================= */}
         <footer className="mt-10 sm:mt-12">
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080A10]/92 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-5 sm:py-4">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A0A0C]/92 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-5 sm:py-4">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
             <div className="flex items-center justify-between gap-3">
@@ -1111,7 +1111,7 @@ function OctaveloDemoSuccessPage() {
 
       {/* মোবাইল সম্পূর্ণ ফ্রোজেন সবুজ বটম প্রগ্রেস বার */}
       <div className="fixed inset-x-3.5 bottom-3 z-40 sm:hidden">
-        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#070D0C]/95 px-3 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_22px_rgba(16,185,129,0.18),inset_0_1px_0_rgba(167,243,208,0.14)] backdrop-blur-2xl">
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#070B09]/95 px-3 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_22px_rgba(16,185,129,0.18),inset_0_1px_0_rgba(167,243,208,0.14)] backdrop-blur-2xl">
           <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/50 to-transparent" />
 
           <div className="flex items-center justify-between gap-2">
