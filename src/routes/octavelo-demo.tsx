@@ -21,12 +21,12 @@ function OctaveloDemoSuccessPage() {
   const pdfDownloadUrl =
     "https://drive.google.com/file/d/1IENj2fMVU3l1l4X1gOAjO1UYxs1YW6lR/view";
   const telegramUrl = "https://t.me/+qhG2bNvc6sM0MjZl";
+  const personalFacebookUrl = "https://www.facebook.com/AbdullahMaraab";
 
-  // TODO: ফাইনাল করার সময় এখানে আপনার আসল হোয়াটসঅ্যাপ ও ফেসবুক লিংকগুলো বসিয়ে দিন
+  // TODO: ফাইনাল করার সময় আসল হোয়াটসঅ্যাপ ও Octavelo ফেসবুক পেজের লিংক বসিয়ে দিন
   const whatsappSupportUrl =
     "https://wa.me/8801XXXXXXXXX?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Octavelo%20%E0%A6%87-%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A7%9F%E0%A6%A4%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%9F%E0%A7%8B%E0%A6%9C%E0%A6%A8%E0%A5%A4";
   const facebookPageUrl = "https://www.facebook.com/octavelo";
-  const personalFacebookUrl = "https://www.facebook.com/your-personal-profile";
 
   // ইন্টার‍্যাক্টিভ অনবোর্ডিং স্টেট
   const [step1Done, setStep1Done] = useState(false);
@@ -106,31 +106,94 @@ function OctaveloDemoSuccessPage() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
       </div>
 
-      {/* ২. নিচের এক-কালার (#05060A) ব্যাকগ্রাউন্ডে সূক্ষ্ম মনোক্রোম ডিজাইন (কোনো রঙিন গ্রেডিয়েন্ট ছাড়াই) */}
+      {/* ২. নিচের এক-কালার (#05060A) ব্যাকগ্রাউন্ডে লাক্সারি মনোক্রোম সিল্ক-কনট্যুর প্যাটার্ন (মোবাইল ও পিসি দুই স্ক্রিনেই স্পষ্ট ও প্রিমিয়াম) */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[460px] bottom-0 overflow-hidden sm:top-[510px]"
+        className="pointer-events-none absolute inset-x-0 top-[435px] bottom-0 overflow-hidden sm:top-[485px]"
         style={{
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 92%, rgba(0,0,0,0.4) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.35) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 14%, rgba(0,0,0,0.9) 92%, rgba(0,0,0,0.4) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0.35) 100%)",
         }}
       >
+        {/* সিমলেস রিপিটিং ফ্লোয়িং সিল্ক-কনট্যুর (Guilloché) ওয়েভ ও ডায়মন্ড মাইক্রো-গ্লিন্ট */}
+        <svg
+          className="absolute inset-0 h-full w-full"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="obsidian-luxury-contours"
+              width="320"
+              height="240"
+              patternUnits="userSpaceOnUse"
+            >
+              {/* প্রাইমারি প্রবাহমান সিল্ক-কনট্যুর লাইন */}
+              <path
+                d="M 0 28 C 80 2, 120 2, 160 28 C 200 54, 240 54, 320 28"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.085)"
+                strokeWidth="1"
+              />
+              <path
+                d="M 0 68 C 80 38, 120 38, 160 68 C 200 98, 240 98, 320 68"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.055)"
+                strokeWidth="1"
+              />
+              <path
+                d="M 0 112 C 80 86, 120 86, 160 112 C 200 138, 240 138, 320 112"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.09)"
+                strokeWidth="1"
+              />
+              <path
+                d="M 0 156 C 80 126, 120 126, 160 156 C 200 186, 240 186, 320 156"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.05)"
+                strokeWidth="1"
+              />
+              <path
+                d="M 0 202 C 80 176, 120 176, 160 202 C 200 228, 240 228, 320 202"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.075)"
+                strokeWidth="1"
+              />
+
+              {/* বিপরীতমুখী সূক্ষ্ম ইন্টারলকিং ওয়েভ (হাই-এন্ড মেটাল ভল্ট টেক্সচার) */}
+              <path
+                d="M 0 92 C 80 124, 120 124, 160 92 C 200 60, 240 60, 320 92"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.045)"
+                strokeWidth="0.9"
+                strokeDasharray="3 5"
+              />
+              <path
+                d="M 0 212 C 80 244, 120 244, 160 212 C 200 180, 240 180, 320 212"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.045)"
+                strokeWidth="0.9"
+                strokeDasharray="3 5"
+              />
+
+              {/* অতি সূক্ষ্ম প্লাটিনাম গ্লিন্ট বিন্দু (মোবাইল OLED স্ক্রিনে ক্রিস্প ডেপথ দেয়) */}
+              <circle cx="160" cy="28" r="1.2" fill="rgba(255, 255, 255, 0.18)" />
+              <circle cx="80" cy="112" r="1" fill="rgba(255, 255, 255, 0.14)" />
+              <circle cx="240" cy="156" r="1.2" fill="rgba(255, 255, 255, 0.16)" />
+              <circle cx="160" cy="202" r="1" fill="rgba(255, 255, 255, 0.14)" />
+            </pattern>
+          </defs>
+
+          <rect width="100%" height="100%" fill="url(#obsidian-luxury-contours)" />
+        </svg>
+
+        {/* কেন্দ্র বরাবর সূক্ষ্ম মনোক্রোম সিলভার শিন ও দুই পাশে সফট ডার্ক ভিনিয়েট (কোনো রঙ ছাড়াই লাক্সারি ৩ডি ডেপথ) */}
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            backgroundPosition: "-0.5px -0.5px",
+            background:
+              "radial-gradient(85% 60% at 50% 35%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 45%, rgba(5, 6, 10, 0.65) 100%)",
           }}
         />
       </div>
@@ -690,6 +753,7 @@ function OctaveloDemoSuccessPage() {
 
           {/* =========================================================
               পাস ০২: প্রাইভেট টেলিগ্রাম VIP ইনভাইট পাস
+              (মোবাইল ও পিসি দুটোতেই লোগো ওপরে + নতুন হেডলাইন ও বর্ণনা)
              ========================================================= */}
           <section
             ref={step2Ref}
@@ -750,7 +814,7 @@ function OctaveloDemoSuccessPage() {
 
             {/* পাসের ওপরের মূল অংশ */}
             <div className="relative z-10 px-4 pb-5 pt-4 sm:px-8 sm:pb-7 sm:pt-6">
-              <div className="mb-4 flex items-center justify-between border-b border-[#2AABEE]/[0.14] pb-3 sm:mb-6 sm:pb-3.5">
+              <div className="mb-5 flex items-center justify-between border-b border-[#2AABEE]/[0.14] pb-3 sm:mb-6 sm:pb-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#2AABEE] shadow-[0_0_8px_#2AABEE] sm:h-2 sm:w-2" />
                   <span
@@ -784,25 +848,26 @@ function OctaveloDemoSuccessPage() {
                 </span>
               </div>
 
-              <div className="flex items-start gap-3.5 text-left sm:flex-col sm:items-center sm:gap-0 sm:text-center">
-                <div className="relative mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center sm:mx-auto sm:mt-0 sm:h-12 sm:w-12">
+              {/* মোবাইল ও পিসি দুটোতেই টেলিগ্রাম লোগো শিরোনামের ওপরে সেন্টার্ড থাকবে */}
+              <div className="flex flex-col items-center text-center">
+                <div className="relative mx-auto flex h-12 w-12 shrink-0 items-center justify-center sm:h-[52px] sm:w-[52px]">
                   <div className="pointer-events-none absolute -inset-2.5 rounded-full bg-[#2AABEE]/30 blur-lg" />
-                  <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#7DD3FC]/55 bg-gradient-to-b from-[#34B7F1] via-[#2AABEE] to-[#0088CC] shadow-[0_0_24px_rgba(42,171,238,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] sm:h-12 sm:w-12 sm:rounded-2xl">
-                    <Send className="h-[18px] w-[18px] -translate-x-0.5 translate-y-0.5 text-white sm:h-5 sm:w-5" />
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7DD3FC]/55 bg-gradient-to-b from-[#34B7F1] via-[#2AABEE] to-[#0088CC] shadow-[0_0_24px_rgba(42,171,238,0.45),inset_0_1px_1px_rgba(255,255,255,0.55)] sm:h-[52px] sm:w-[52px]">
+                    <Send className="h-5 w-5 -translate-x-0.5 translate-y-0.5 text-white" />
                   </div>
                 </div>
 
-                <div className="min-w-0 flex-1 sm:mt-4">
-                  <h2 className="text-[17px] font-semibold leading-[1.35] tracking-normal text-white sm:mx-auto sm:max-w-lg sm:text-[23px]">
-                    প্রাইভেট টেলিগ্রাম কমিউনিটিতে যুক্ত হোন
+                <div className="mt-4 w-full">
+                  <h2 className="mx-auto max-w-xl text-[18px] font-semibold leading-[1.38] tracking-normal text-white sm:text-[23px]">
+                    আপনার প্রাইভেট ইনভাইটটি এখনই অ্যাক্টিভেট করুন
                   </h2>
-                  <p className="mt-1.5 text-[12.5px] font-normal leading-[1.72] tracking-normal text-[#B3C4D8] sm:mx-auto sm:mt-2 sm:max-w-md sm:text-[14.5px] sm:leading-[1.8]">
-                    বইয়ের বাইরের ফ্রি আপডেট, পকেট চিট শিট ও নিয়মিত সাইকোলজি লেসন এখানেই আনলক করা আছে।
+                  <p className="mx-auto mt-2.5 max-w-[580px] text-[13px] font-normal leading-[1.82] tracking-normal text-[#B3C4D8] sm:text-[14.5px] sm:leading-[1.85]">
+                    বইটির পরবর্তী সব ফ্রি আপডেট, ২-মিনিটের পকেট চিট শিট এবং নিয়মিত প্র্যাকটিক্যাল সাইকোলজি লেসন কেবল আমাদের ভেরিফায়েড পাঠকদের এই প্রাইভেট চ্যানেলেই শেয়ার করা হয়। বাইরে কোনো প্ল্যাটফর্মে এগুলো পাবেন না। এখনই যুক্ত হয়ে আপনার সম্পূর্ণ অ্যাক্সেস নিশ্চিত করুন।
                   </p>
                 </div>
               </div>
 
-              <div className="mx-auto mt-4 grid max-w-2xl grid-cols-1 divide-y divide-white/[0.07] rounded-xl border border-[#2AABEE]/[0.16] bg-[#040A12]/72 backdrop-blur-md sm:mt-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rounded-2xl sm:text-center">
+              <div className="mx-auto mt-5 grid max-w-2xl grid-cols-1 divide-y divide-white/[0.07] rounded-xl border border-[#2AABEE]/[0.16] bg-[#040A12]/72 backdrop-blur-md sm:mt-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rounded-2xl sm:text-center">
                 <div className="flex items-start gap-2.5 px-3.5 py-3 text-left sm:block sm:px-3.5 sm:py-4 sm:text-center">
                   <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2AABEE]/18 text-[#38BDF8] sm:hidden">
                     <Check className="h-2.5 w-2.5 stroke-[2.6]" />
@@ -967,7 +1032,7 @@ function OctaveloDemoSuccessPage() {
               </span>
             </div>
 
-            {/* ৪টি স্লিম হরিজন্টাল সোশ্যাল পিল (কম উচ্চতা, প্রফেশনাল লুক) */}
+            {/* ৪টি স্লিম হরিজন্টাল সোশ্যাল পিল */}
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {/* ১. ফেসবুক পেজ */}
               <a
@@ -1038,7 +1103,7 @@ function OctaveloDemoSuccessPage() {
                 <ArrowUpRight className="h-3 w-3 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#25D366]" />
               </a>
 
-              {/* ৪. পার্সোনাল ফেসবুক */}
+              {/* ৪. পার্সোনাল ফেসবুক (Abdullah Maraab) */}
               <a
                 href={personalFacebookUrl}
                 target="_blank"
@@ -1059,8 +1124,13 @@ function OctaveloDemoSuccessPage() {
                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
                   </svg>
-                  <span className="truncate py-0.5 text-[11.5px] font-medium leading-[1.35] text-zinc-200 group-hover:text-white">
-                    আব্দুল্লাহ মারাব
+                  <span
+                    className="truncate text-[11.5px] font-medium text-zinc-200 group-hover:text-white"
+                    style={{
+                      fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+                    }}
+                  >
+                    Abdullah Maraab
                   </span>
                 </span>
                 <ArrowUpRight className="h-3 w-3 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7DD3FC]" />
