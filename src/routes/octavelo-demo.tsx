@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -36,6 +36,136 @@ function OctaveloDemoSuccessPage() {
 
   const step1Ref = useRef<HTMLElement>(null);
   const step2Ref = useRef<HTMLElement>(null);
+
+  // ৩ডি প্যারালাক্স ও মাউস/স্ক্রল-রিঅ্যাক্টিভ মাইক্রো-ডট ব্যাকগ্রাউন্ড রেফস (৬০/১২০fps স্মুথ GPU মোশন)
+  const bgWrapperRef = useRef<HTMLDivElement>(null);
+  const dotLayer1Ref = useRef<HTMLDivElement>(null);
+  const dotLayer2Ref = useRef<HTMLDivElement>(null);
+  const spotlightMaskRef = useRef<HTMLDivElement>(null);
+  const spotlightDotsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+    let isRunning = false;
+    let hasPointerMoved = false;
+
+    let targetScrollY = window.scrollY;
+    let currScrollY = window.scrollY;
+
+    let targetNormX = 0;
+    let targetNormY = 0;
+    let currNormX = 0;
+    let currNormY = 0;
+
+    let targetSpotX = window.innerWidth * 0.5;
+    let targetSpotY = 260;
+    let currSpotX = targetSpotX;
+    let currSpotY = targetSpotY;
+
+    const updateMobileScrollSpotlight = () => {
+      if (!bgWrapperRef.current || hasPointerMoved) return;
+      const rect = bgWrapperRef.current.getBoundingClientRect();
+      targetSpotX = rect.width * 0.5;
+      targetSpotY = Math.max(120, window.innerHeight * 0.54 - rect.top);
+    };
+
+    const animate = () => {
+      currScrollY += (targetScrollY - currScrollY) * 0.1;
+      currNormX += (targetNormX - currNormX) * 0.08;
+      currNormY += (targetNormY - currNormY) * 0.08;
+      currSpotX += (targetSpotX - currSpotX) * 0.11;
+      currSpotY += (targetSpotY - currSpotY) * 0.11;
+
+      // ইনফিনিট সিমলেস প্যারালাক্স (প্যাটার্ন সাইজের সাথে মিলে যাওয়ায় কখনোই ঝাঁকুনি বা গ্যাপ হবে না)
+      const layer1Y = -((currScrollY * 0.14) % 16) + currNormY * -10;
+      const layer1X = currNormX * -12;
+
+      const layer2Y = -((currScrollY * 0.34) % 16) + currNormY * -24;
+      const layer2X = currNormX * -28;
+
+      const t1 = `translate3d(${layer1X.toFixed(2)}px, ${layer1Y.toFixed(2)}px, 0)`;
+      const t2 = `translate3d(${layer2X.toFixed(2)}px, ${layer2Y.toFixed(2)}px, 0)`;
+
+      if (dotLayer1Ref.current) {
+        dotLayer1Ref.current.style.transform = t1;
+      }
+      if (spotlightDotsRef.current) {
+        spotlightDotsRef.current.style.transform = t1;
+      }
+      if (dotLayer2Ref.current) {
+        dotLayer2Ref.current.style.transform = t2;
+      }
+      if (spotlightMaskRef.current) {
+        spotlightMaskRef.current.style.setProperty(
+          "--spot-x",
+          `${currSpotX.toFixed(1)}px`
+        );
+        spotlightMaskRef.current.style.setProperty(
+          "--spot-y",
+          `${currSpotY.toFixed(1)}px`
+        );
+      }
+
+      const settled =
+        Math.abs(targetScrollY - currScrollY) < 0.08 &&
+        Math.abs(targetNormX - currNormX) < 0.001 &&
+        Math.abs(targetNormY - currNormY) < 0.001 &&
+        Math.abs(targetSpotX - currSpotX) < 0.3 &&
+        Math.abs(targetSpotY - currSpotY) < 0.3;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        isRunning = false;
+      }
+    };
+
+    const startLoop = () => {
+      if (!isRunning) {
+        isRunning = true;
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const handleScroll = () => {
+      targetScrollY = window.scrollY;
+      updateMobileScrollSpotlight();
+      startLoop();
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      hasPointerMoved = true;
+      targetNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      if (bgWrapperRef.current) {
+        const rect = bgWrapperRef.current.getBoundingClientRect();
+        targetSpotX = e.clientX - rect.left;
+        targetSpotY = e.clientY - rect.top;
+      }
+      startLoop();
+    };
+
+    const handleMouseLeave = () => {
+      targetNormX = 0;
+      targetNormY = 0;
+      startLoop();
+    };
+
+    updateMobileScrollSpotlight();
+    startLoop();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
 
   // প্রগ্রেস পার্সেন্টেজ ক্যালকুলেশন (33% -> 67% -> 100%)
   const completedSteps = 1 + (step1Done ? 1 : 0) + (step2Done ? 1 : 0);
@@ -106,125 +236,71 @@ function OctaveloDemoSuccessPage() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
       </div>
 
-      {/* ২. নিচের এক-কালার ব্যাকগ্রাউন্ড: ফিনটেক সিকিউরিটি-ভল্ট ও মেটাল রিসিট টেক্সচার
-          (ওপরের ভার্টিক্যাল ফ্লুটেড গ্লাসের সাথে মানানসই হরিজন্টাল ব্রাশড গ্রুভ + সুইস প্রিসিশন মার্ক) */}
-
-      {/* ২ক. মোবাইল লেয়ার: উজ্জ্বল ও স্পষ্ট ভিজিবিলিটি যাতে ফোনের স্ক্রিনে পরিষ্কার দেখা যায় */}
+      {/* ২. রেফারেন্স স্টাইল ঘন কার্বন মাইক্রো-ডট ম্যাট্রিক্স + স্মুথ ৩ডি প্যারালাক্স ও মাউস/স্ক্রল ইলুমিনেশন */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[420px] bottom-0 overflow-hidden sm:hidden"
+        ref={bgWrapperRef}
+        className="pointer-events-none absolute inset-x-0 top-[415px] bottom-0 overflow-hidden sm:top-[465px]"
         style={{
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 11%, rgba(0,0,0,1) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 11%, rgba(0,0,0,1) 100%)",
         }}
       >
-        <svg
-          className="absolute inset-0 h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern
-              id="vault-pattern-mobile"
-              width="44"
-              height="36"
-              patternUnits="userSpaceOnUse"
-            >
-              {/* সূক্ষ্ম হরিজন্টাল মেটাল-রিসিট ব্রাশড গ্রুভ (ওপরের ভার্টিক্যাল লাইনের কমপ্লিমেন্টারি) */}
-              <line
-                x1="0"
-                y1="18"
-                x2="44"
-                y2="18"
-                stroke="rgba(203, 213, 225, 0.14)"
-                strokeWidth="1"
-              />
-              <line
-                x1="0"
-                y1="36"
-                x2="44"
-                y2="36"
-                stroke="rgba(148, 163, 184, 0.08)"
-                strokeWidth="1"
-                strokeDasharray="2 4"
-              />
-              {/* ভেরিফাইড ভল্ট প্রিসিশন ক্রস (+) ও মাইক্রো-টিক */}
-              <path
-                d="M 22 14.5 V 21.5 M 18.5 18 H 25.5"
-                stroke="rgba(226, 232, 240, 0.30)"
-                strokeWidth="1"
-                strokeLinecap="round"
-              />
-              <circle cx="0" cy="36" r="1.15" fill="rgba(203, 213, 225, 0.24)" />
-              <circle cx="44" cy="36" r="1.15" fill="rgba(203, 213, 225, 0.24)" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#vault-pattern-mobile)" />
-        </svg>
-      </div>
+        {/* লেয়ার ১: প্রাইমারি ঘন স্ট্যাগার্ড কার্বন মাইক্রো-ডট (মোবাইলে স্পষ্ট, ডেস্কটপে ডার্ক ও সংযত) */}
+        <div className="absolute inset-0 opacity-95 sm:opacity-60">
+          <div
+            ref={dotLayer1Ref}
+            className="absolute -inset-x-14 -inset-y-12 will-change-transform"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(215, 224, 238, 0.16) 0.9px, transparent 1.05px), radial-gradient(circle, rgba(215, 224, 238, 0.16) 0.9px, transparent 1.05px)",
+              backgroundSize: "8px 8px",
+              backgroundPosition: "0 0, 4px 4px",
+            }}
+          />
+        </div>
 
-      {/* ২খ. ডেস্কটপ লেয়ার: আগের তুলনায় অনেক ডার্ক, সংযত ও প্রিমিয়াম কম অপাসিটি */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-[475px] bottom-0 hidden overflow-hidden sm:block"
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 94%, rgba(0,0,0,0.4) 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 94%, rgba(0,0,0,0.4) 100%)",
-        }}
-      >
-        <svg
-          className="absolute inset-0 h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern
-              id="vault-pattern-desktop"
-              width="64"
-              height="48"
-              patternUnits="userSpaceOnUse"
-            >
-              {/* ডার্ক সংযত হরিজন্টাল ব্রাশড গ্রুভ */}
-              <line
-                x1="0"
-                y1="24"
-                x2="64"
-                y2="24"
-                stroke="rgba(148, 163, 184, 0.048)"
-                strokeWidth="1"
-              />
-              <line
-                x1="0"
-                y1="48"
-                x2="64"
-                y2="48"
-                stroke="rgba(148, 163, 184, 0.028)"
-                strokeWidth="1"
-                strokeDasharray="2 6"
-              />
-              {/* সূক্ষ্ম প্রিসিশন ক্রস (+) ও মাইক্রো-বিন্দু */}
-              <path
-                d="M 32 20.5 V 27.5 M 28.5 24 H 35.5"
-                stroke="rgba(203, 213, 225, 0.105)"
-                strokeWidth="0.9"
-                strokeLinecap="round"
-              />
-              <circle cx="0" cy="48" r="0.95" fill="rgba(148, 163, 184, 0.09)" />
-              <circle cx="64" cy="48" r="0.95" fill="rgba(148, 163, 184, 0.09)" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#vault-pattern-desktop)" />
-        </svg>
-        {/* ডেস্কটপে দুই পাশে হালকা ডার্ক ভিনিয়েট যাতে মনিটরে আরও ডিপ ও ফোকাসড লাগে */}
+        {/* লেয়ার ২: ৩ডি ডেপথ প্যারালাক্স ডট ফিল্ড (স্ক্রল ও মাউসের সাথে ২.৪ গুণ দ্রুত সরে গভীরতা তৈরি করবে) */}
+        <div className="absolute inset-0 opacity-85 sm:opacity-55">
+          <div
+            ref={dotLayer2Ref}
+            className="absolute -inset-x-16 -inset-y-14 will-change-transform"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(226, 236, 250, 0.14) 1.15px, transparent 1.35px), radial-gradient(circle, rgba(226, 236, 250, 0.14) 1.15px, transparent 1.35px)",
+              backgroundSize: "16px 16px",
+              backgroundPosition: "0 0, 8px 8px",
+            }}
+          />
+        </div>
+
+        {/* লেয়ার ৩: ইন্টার‍্যাক্টিভ স্পটলাইট ডট রিফ্লেকশন (পিসিতে মাউস ফলো করবে, মোবাইলে স্ক্রলের সাথে গ্লাইড করবে) */}
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(75% 65% at 50% 40%, rgba(5, 6, 10, 0.15) 0%, rgba(5, 6, 10, 0.72) 100%)",
-          }}
-        />
+          ref={spotlightMaskRef}
+          className="absolute inset-0 opacity-85 sm:opacity-95"
+          style={
+            {
+              "--spot-x": "50%",
+              "--spot-y": "260px",
+              maskImage:
+                "radial-gradient(290px circle at var(--spot-x) var(--spot-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0) 74%)",
+              WebkitMaskImage:
+                "radial-gradient(290px circle at var(--spot-x) var(--spot-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0) 74%)",
+            } as React.CSSProperties
+          }
+        >
+          <div
+            ref={spotlightDotsRef}
+            className="absolute -inset-x-14 -inset-y-12 will-change-transform"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(235, 245, 255, 0.36) 1px, transparent 1.15px), radial-gradient(circle, rgba(235, 245, 255, 0.36) 1px, transparent 1.15px)",
+              backgroundSize: "8px 8px",
+              backgroundPosition: "0 0, 4px 4px",
+            }}
+          />
+        </div>
       </div>
 
       {/* মিনিমাল গ্লসি ফ্লোটিং টোস্ট */}
