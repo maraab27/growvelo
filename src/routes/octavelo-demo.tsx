@@ -22,10 +22,10 @@ function OctaveloDemoSuccessPage() {
     "https://drive.google.com/file/d/1IENj2fMVU3l1l4X1gOAjO1UYxs1YW6lR/view";
   const telegramUrl = "https://t.me/+qhG2bNvc6sM0MjZl";
   const personalFacebookUrl = "https://www.facebook.com/AbdullahMaraab";
-
-  // TODO: ফাইনাল করার সময় আসল হোয়াটসঅ্যাপ ও Octavelo ফেসবুক পেজের লিংক বসিয়ে দিন
   const whatsappSupportUrl =
-    "https://wa.me/8801XXXXXXXXX?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Octavelo%20%E0%A6%87-%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A7%9F%E0%A6%A4%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%9F%E0%A7%8B%E0%A6%9C%E0%A6%A8%E0%A5%A4";
+    "https://wa.me/8801853252222?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20Octavelo%20%E0%A6%87-%E0%A6%AC%E0%A7%81%E0%A6%95%20%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A7%9F%E0%A6%A4%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%9F%E0%A7%8B%E0%A6%9C%E0%A6%A8%E0%A5%A4";
+
+  // TODO: Octavelo অফিসিয়াল ফেসবুক পেজের আসল লিংক ভিন্ন হলে এখানে বদলে নেবেন
   const facebookPageUrl = "https://www.facebook.com/octavelo";
 
   // ইন্টার‍্যাক্টিভ অনবোর্ডিং স্টেট
@@ -76,7 +76,7 @@ function OctaveloDemoSuccessPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#05060A] text-white antialiased selection:bg-[#22C55E]/35 selection:text-white">
-      {/* ১. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (সম্পূর্ণ অক্ষত — নিচে সরাসরি পিওর কালো #05060A-এ মিশে যাবে) */}
+      {/* ১. ওপরের সবুজ হিরো ব্যাকগ্রাউন্ড (সম্পূর্ণ অক্ষত — নিচে সরাসরি কালো #05060A-এ মিশে যাবে) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[470px] overflow-hidden sm:h-[520px]">
         <div
           className="absolute inset-0"
@@ -106,32 +106,123 @@ function OctaveloDemoSuccessPage() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
       </div>
 
-      {/* ২. নিচের এক-কালার ডার্ক ব্যাকগ্রাউন্ডে কুল স্টিল-স্লেট ডায়মন্ড-মেশ টেক্সচার (সাদা ভাব ছাড়াই মোবাইল ও পিসি দুই স্ক্রিনে স্পষ্ট ভিজিবল) */}
+      {/* ২. নিচের এক-কালার ব্যাকগ্রাউন্ড: ফিনটেক সিকিউরিটি-ভল্ট ও মেটাল রিসিট টেক্সচার
+          (ওপরের ভার্টিক্যাল ফ্লুটেড গ্লাসের সাথে মানানসই হরিজন্টাল ব্রাশড গ্রুভ + সুইস প্রিসিশন মার্ক) */}
+
+      {/* ২ক. মোবাইল লেয়ার: উজ্জ্বল ও স্পষ্ট ভিজিবিলিটি যাতে ফোনের স্ক্রিনে পরিষ্কার দেখা যায় */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-[410px] bottom-0 overflow-hidden sm:top-[465px]"
+        className="pointer-events-none absolute inset-x-0 top-[420px] bottom-0 overflow-hidden sm:hidden"
         style={{
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 100%)",
         }}
       >
-        {/* টাইট ২২px ডায়াগোনাল ডায়মন্ড-ল্যাটিস: মোবাইলের সাইড মার্জিন ও কার্ডের মাঝের গ্যাপেও স্পষ্ট দেখা যাবে */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: [
-              "repeating-linear-gradient(45deg, rgba(120, 140, 168, 0.14) 0px, rgba(120, 140, 168, 0.14) 1px, transparent 1px, transparent 22px)",
-              "repeating-linear-gradient(-45deg, rgba(120, 140, 168, 0.14) 0px, rgba(120, 140, 168, 0.14) 1px, transparent 1px, transparent 22px)",
-            ].join(", "),
-          }}
-        />
-        {/* সূক্ষ্ম চারকোল-গ্রাফাইট ডেপথ ওয়াশ (কোনো সাইড ভিনিয়েট নেই, যাতে মোবাইলে ঢেকে না যায়) */}
+        <svg
+          className="absolute inset-0 h-full w-full"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="vault-pattern-mobile"
+              width="44"
+              height="36"
+              patternUnits="userSpaceOnUse"
+            >
+              {/* সূক্ষ্ম হরিজন্টাল মেটাল-রিসিট ব্রাশড গ্রুভ (ওপরের ভার্টিক্যাল লাইনের কমপ্লিমেন্টারি) */}
+              <line
+                x1="0"
+                y1="18"
+                x2="44"
+                y2="18"
+                stroke="rgba(203, 213, 225, 0.14)"
+                strokeWidth="1"
+              />
+              <line
+                x1="0"
+                y1="36"
+                x2="44"
+                y2="36"
+                stroke="rgba(148, 163, 184, 0.08)"
+                strokeWidth="1"
+                strokeDasharray="2 4"
+              />
+              {/* ভেরিফাইড ভল্ট প্রিসিশন ক্রস (+) ও মাইক্রো-টিক */}
+              <path
+                d="M 22 14.5 V 21.5 M 18.5 18 H 25.5"
+                stroke="rgba(226, 232, 240, 0.30)"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <circle cx="0" cy="36" r="1.15" fill="rgba(203, 213, 225, 0.24)" />
+              <circle cx="44" cy="36" r="1.15" fill="rgba(203, 213, 225, 0.24)" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#vault-pattern-mobile)" />
+        </svg>
+      </div>
+
+      {/* ২খ. ডেস্কটপ লেয়ার: আগের তুলনায় অনেক ডার্ক, সংযত ও প্রিমিয়াম কম অপাসিটি */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[475px] bottom-0 hidden overflow-hidden sm:block"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 94%, rgba(0,0,0,0.4) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 94%, rgba(0,0,0,0.4) 100%)",
+        }}
+      >
+        <svg
+          className="absolute inset-0 h-full w-full"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="vault-pattern-desktop"
+              width="64"
+              height="48"
+              patternUnits="userSpaceOnUse"
+            >
+              {/* ডার্ক সংযত হরিজন্টাল ব্রাশড গ্রুভ */}
+              <line
+                x1="0"
+                y1="24"
+                x2="64"
+                y2="24"
+                stroke="rgba(148, 163, 184, 0.048)"
+                strokeWidth="1"
+              />
+              <line
+                x1="0"
+                y1="48"
+                x2="64"
+                y2="48"
+                stroke="rgba(148, 163, 184, 0.028)"
+                strokeWidth="1"
+                strokeDasharray="2 6"
+              />
+              {/* সূক্ষ্ম প্রিসিশন ক্রস (+) ও মাইক্রো-বিন্দু */}
+              <path
+                d="M 32 20.5 V 27.5 M 28.5 24 H 35.5"
+                stroke="rgba(203, 213, 225, 0.105)"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+              />
+              <circle cx="0" cy="48" r="0.95" fill="rgba(148, 163, 184, 0.09)" />
+              <circle cx="64" cy="48" r="0.95" fill="rgba(148, 163, 184, 0.09)" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#vault-pattern-desktop)" />
+        </svg>
+        {/* ডেস্কটপে দুই পাশে হালকা ডার্ক ভিনিয়েট যাতে মনিটরে আরও ডিপ ও ফোকাসড লাগে */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5, 6, 10, 0.28) 0%, rgba(15, 20, 32, 0.18) 52%, rgba(5, 6, 10, 0.25) 100%)",
+              "radial-gradient(75% 65% at 50% 40%, rgba(5, 6, 10, 0.15) 0%, rgba(5, 6, 10, 0.72) 100%)",
           }}
         />
       </div>
@@ -150,7 +241,7 @@ function OctaveloDemoSuccessPage() {
         </div>
       )}
 
-      {/* ফ্লোটিং গ্লাস ক্যাপসুল হেডার (অক্ষত) */}
+      {/* ফ্লোটিং গ্লাস ক্যাপসুল হেডার */}
       <header className="relative z-20 mx-auto max-w-3xl px-4 pt-4 sm:px-6 sm:pt-5">
         <div className="flex items-center justify-between rounded-full border border-white/[0.11] bg-[#060B09]/45 py-1.5 pl-2 pr-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl sm:py-2 sm:pl-2.5 sm:pr-2">
           <div className="flex items-center gap-2.5">
@@ -280,7 +371,7 @@ function OctaveloDemoSuccessPage() {
 
         {/* ডেস্কটপ সবুজ প্রগ্রেস বার */}
         <section className="mt-10 hidden sm:block">
-          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070C0B]/85 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070C0B]/88 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/45 to-transparent" />
 
             <div className="flex items-center justify-between gap-5">
@@ -902,7 +993,7 @@ function OctaveloDemoSuccessPage() {
               />
             </div>
 
-            {/* পাসের নিচের টিয়ার-অফ স্টাব (নিচের লেখাটি সম্পূর্ণ বাদ দেওয়া হয়েছে) */}
+            {/* পাসের নিচের টিয়ার-অফ স্টাব */}
             <div className="relative z-10 rounded-b-[21px] bg-[#040810]/88 px-4 py-5 sm:rounded-b-[25px] sm:px-8 sm:py-6">
               <div className="flex flex-col items-center">
                 <div className="group relative w-full sm:w-auto">
@@ -937,7 +1028,7 @@ function OctaveloDemoSuccessPage() {
             কম্প্যাক্ট, স্লিম ও প্রফেশনাল মিনিমাল ফুটার
            ========================================================= */}
         <footer className="mt-10 sm:mt-12">
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080A10]/90 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-5 sm:py-4">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080A10]/92 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-5 sm:py-4">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
             <div className="flex items-center justify-between gap-3">
@@ -1011,7 +1102,7 @@ function OctaveloDemoSuccessPage() {
                 <ArrowUpRight className="h-3 w-3 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#38BDF8]" />
               </a>
 
-              {/* ৩. হোয়াটসঅ্যাপ */}
+              {/* ৩. হোয়াটসঅ্যাপ (+880 1853-252222) */}
               <a
                 href={whatsappSupportUrl}
                 target="_blank"
