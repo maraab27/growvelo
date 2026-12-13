@@ -104,37 +104,130 @@ function OctaveloDemoSuccessPage() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060A] via-[#05060A]/88 to-transparent" />
       </div>
 
-      {/* ২. নিচের পেজ ব্যাকগ্রাউন্ড: আমাদের Octavelo ব্লু ও টেলিগ্রাম স্কাই-ব্লু সফট অ্যাম্বিয়েন্ট ট্রানজিশন */}
-      <div className="pointer-events-none absolute inset-x-0 top-[440px] bottom-0 overflow-hidden">
-        {/* পাস ১-এর পেছনে হালকা Octavelo ইলেকট্রিক ব্লু-সায়ান অরা */}
+      {/* ২. নিচের পেজের প্রিমিয়াম ব্যাকগ্রাউন্ড গ্রাফিক্স (ভলিউমেট্রিক লাইট বিম + অরবিটাল আর্ক + মডার্ন ফিনটেক মেশ) */}
+      <div className="pointer-events-none absolute inset-x-0 top-[400px] bottom-0 overflow-hidden">
+        {/* অ্যাম্বিয়েন্ট কালার ওয়াশ: সবুজ-টিল থেকে Octavelo ব্লু ও টেলিগ্রাম স্কাই-ব্লু ট্রানজিশন */}
         <div
-          className="absolute top-[30px] left-1/2 h-[440px] w-[720px] -translate-x-1/2 rounded-full blur-[120px] sm:w-[980px]"
+          className="absolute top-[20px] left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full blur-[115px] sm:w-[1160px]"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 45%, rgba(0, 82, 255, 0.17) 0%, rgba(0, 180, 255, 0.09) 42%, rgba(5, 6, 10, 0) 76%)",
+              "radial-gradient(ellipse at 50% 42%, rgba(16, 185, 129, 0.13) 0%, rgba(0, 95, 255, 0.16) 40%, rgba(5, 6, 10, 0) 76%)",
           }}
         />
-        {/* পাস ২-এর পেছনে হালকা টেলিগ্রাম স্কাই-ব্লু অরা */}
         <div
-          className="absolute top-[460px] left-1/2 h-[460px] w-[720px] -translate-x-1/2 rounded-full blur-[125px] sm:top-[440px] sm:w-[980px]"
+          className="absolute top-[470px] left-1/2 h-[520px] w-[860px] -translate-x-1/2 rounded-full blur-[120px] sm:top-[440px] sm:w-[1140px]"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 50%, rgba(42, 171, 238, 0.16) 0%, rgba(0, 136, 204, 0.11) 42%, rgba(5, 6, 10, 0) 76%)",
+              "radial-gradient(ellipse at 50% 50%, rgba(42, 171, 238, 0.17) 0%, rgba(0, 102, 204, 0.12) 44%, rgba(5, 6, 10, 0) 76%)",
           }}
         />
-        {/* নিচের সফট হরাইজন ওয়াশ */}
         <div
-          className="absolute -bottom-32 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full blur-[110px] sm:w-[960px]"
+          className="absolute -bottom-28 left-1/2 h-[340px] w-[780px] -translate-x-1/2 rounded-full blur-[105px] sm:w-[1040px]"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(0, 110, 255, 0.13) 0%, rgba(42, 171, 238, 0.07) 48%, rgba(5, 6, 10, 0) 78%)",
+              "radial-gradient(ellipse at center, rgba(16, 185, 129, 0.11) 0%, rgba(0, 136, 204, 0.12) 48%, rgba(5, 6, 10, 0) 78%)",
           }}
         />
+
+        {/* সূক্ষ্ম ডায়াগোনাল ফিনটেক ডট-মেশ লেয়ার (সারা নিচের ব্যাকগ্রাউন্ডে গভীরতা দেবে) */}
+        <div
+          className="absolute inset-0 opacity-65"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 14%, rgba(0,0,0,0.85) 82%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 14%, rgba(0,0,0,0.85) 82%, rgba(0,0,0,0) 100%)",
+          }}
+        />
+
+        {/* আর্কিটেকচারাল অরবিটাল আর্ক, ভলিউমেট্রিক লাইট বিম ও জিওমেট্রিক নোড গ্রাফিক্স */}
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1440 1200"
+          preserveAspectRatio="xMidYMin slice"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            {/* ওপর-বাম থেকে নামা সফট এমারেল্ড-ব্লু ভলিউমেট্রিক বিম */}
+            <linearGradient id="bg-beam-left" x1="180" y1="0" x2="720" y2="860" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34D399" stopOpacity="0.14" />
+              <stop offset="42%" stopColor="#0088FF" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#05060A" stopOpacity="0" />
+            </linearGradient>
+
+            {/* ওপর-ডান থেকে নামা সফট সায়ান-টেলিগ্রাম ভলিউমেট্রিক বিম */}
+            <linearGradient id="bg-beam-right" x1="1260" y1="60" x2="680" y2="960" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#2AABEE" stopOpacity="0.14" />
+              <stop offset="45%" stopColor="#0052FF" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#05060A" stopOpacity="0" />
+            </linearGradient>
+
+            {/* অরবিটাল রিং গ্রেডিয়েন্ট */}
+            <linearGradient id="bg-arc-emerald" x1="720" y1="40" x2="720" y2="620" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34D399" stopOpacity="0.34" />
+              <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+            </linearGradient>
+
+            <linearGradient id="bg-arc-sky" x1="720" y1="480" x2="720" y2="1150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#2AABEE" stopOpacity="0.26" />
+              <stop offset="55%" stopColor="#0052FF" stopOpacity="0.13" />
+              <stop offset="100%" stopColor="#05060A" stopOpacity="0" />
+            </linearGradient>
+
+            {/* সাইড ভার্টিক্যাল গাইড লাইন */}
+            <linearGradient id="bg-side-line" x1="0" y1="0" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34D399" stopOpacity="0" />
+              <stop offset="18%" stopColor="#34D399" stopOpacity="0.22" />
+              <stop offset="55%" stopColor="#38BDF8" stopOpacity="0.2" />
+              <stop offset="88%" stopColor="#2AABEE" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#05060A" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* ভলিউমেট্রিক ডায়াগোনাল লাইট বিম */}
+          <polygon points="80,0 390,0 820,880 470,880" fill="url(#bg-beam-left)" />
+          <polygon points="1050,40 1370,40 940,980 610,980" fill="url(#bg-beam-right)" />
+
+          {/* হিরো থেকে নিচে প্রবাহিত কনসেন্ট্রিক অরবিটাল আর্ক */}
+          <circle cx="720" cy="460" r="390" stroke="url(#bg-arc-emerald)" strokeWidth="1" />
+          <circle cx="720" cy="460" r="535" stroke="url(#bg-arc-emerald)" strokeWidth="1" strokeDasharray="6 10" opacity="0.7" />
+          <circle cx="720" cy="860" r="460" stroke="url(#bg-arc-sky)" strokeWidth="1" />
+          <circle cx="720" cy="860" r="610" stroke="url(#bg-arc-sky)" strokeWidth="1" strokeDasharray="4 12" opacity="0.65" />
+
+          {/* সূক্ষ্ম আর্কিটেকচারাল ফ্রেমিং লাইন */}
+          <line x1="210" y1="20" x2="210" y2="1160" stroke="url(#bg-side-line)" strokeWidth="1" />
+          <line x1="1230" y1="20" x2="1230" y2="1160" stroke="url(#bg-side-line)" strokeWidth="1" />
+          <line x1="80" y1="360" x2="1360" y2="360" stroke="rgba(148, 163, 184, 0.06)" strokeWidth="1" />
+          <line x1="80" y1="780" x2="1360" y2="780" stroke="rgba(56, 189, 248, 0.07)" strokeWidth="1" />
+
+          {/* মিনিমাল ক্রস (+) ও গ্লোয়িং স্টারলাইট নোডস */}
+          <g stroke="#6EE7B7" strokeOpacity="0.45" strokeWidth="1.2">
+            <path d="M210 353v14M203 360h14" />
+            <path d="M1230 353v14M1223 360h14" />
+          </g>
+          <g stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.2">
+            <path d="M210 773v14M203 780h14" />
+            <path d="M1230 773v14M1223 780h14" />
+          </g>
+
+          {/* সফট ফ্লোটিং অ্যাম্বিয়েন্ট নোড বিন্দু */}
+          <circle cx="330" cy="185" r="2.2" fill="#6EE7B7" fillOpacity="0.45" />
+          <circle cx="1115" cy="230" r="2.5" fill="#38BDF8" fillOpacity="0.4" />
+          <circle cx="290" cy="590" r="2" fill="#38BDF8" fillOpacity="0.45" />
+          <circle cx="1145" cy="640" r="2.2" fill="#2AABEE" fillOpacity="0.45" />
+          <circle cx="360" cy="960" r="2.2" fill="#2AABEE" fillOpacity="0.38" />
+          <circle cx="1090" cy="990" r="2" fill="#6EE7B7" fillOpacity="0.35" />
+        </svg>
       </div>
 
       {/* মিনিমাল গ্লসি ফ্লোটিং টোস্ট */}
       {showToast && (
-        <div className="fixed bottom-[104px] left-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 sm:bottom-6">
+        <div className="fixed bottom-[110px] left-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 sm:bottom-6">
           <div className="flex items-start gap-2.5 rounded-2xl border border-[#2AABEE]/35 bg-[#08101C]/95 px-3.5 py-3 shadow-[0_14px_38px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:gap-3 sm:px-4 sm:py-3.5">
             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
               <Check className="h-3.5 w-3.5" />
@@ -195,7 +288,7 @@ function OctaveloDemoSuccessPage() {
       </header>
 
       {/* মেইন কন্টেন্ট */}
-      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-32 pt-9 sm:px-6 sm:pb-24 sm:pt-12">
+      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-36 pt-9 sm:px-6 sm:pb-24 sm:pt-12">
         {/* হিরো সেকশন (অক্ষত) */}
         <section className="mx-auto max-w-2xl text-center">
           <div className="relative mx-auto flex h-[76px] w-[76px] items-center justify-center sm:h-[88px] sm:w-[88px]">
@@ -274,9 +367,9 @@ function OctaveloDemoSuccessPage() {
           </p>
         </section>
 
-        {/* ডেস্কটপ সবুজ প্রগ্রেস বার (অক্ষত) */}
+        {/* ডেস্কটপ সবুজ প্রগ্রেস বার (বাংলা মাত্রা ও ই-কার যেন না কাটে সেজন্য leading-[1.5] ও py-0.5) */}
         <section className="mt-10 hidden sm:block">
-          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070C0B]/80 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
+          <div className="relative overflow-hidden rounded-xl border border-emerald-400/[0.16] bg-[#070C0B]/85 px-5 py-3 shadow-[inset_0_1px_0_rgba(167,243,208,0.1)] backdrop-blur-xl">
             <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/45 to-transparent" />
 
             <div className="flex items-center justify-between gap-5">
@@ -319,18 +412,20 @@ function OctaveloDemoSuccessPage() {
                   />
                 </div>
 
-                <div className="mt-2.5 grid grid-cols-3 gap-2">
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium leading-none tracking-normal text-emerald-400">
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  <div className="flex items-center gap-1.5 text-[12px] font-medium tracking-normal text-emerald-400">
                     <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
                       <Check className="h-2.5 w-2.5" />
                     </span>
-                    <span className="truncate">পেমেন্ট সম্পন্ন</span>
+                    <span className="truncate py-0.5 leading-[1.5]">
+                      পেমেন্ট সম্পন্ন
+                    </span>
                   </div>
 
                   <button
                     type="button"
                     onClick={scrollToStep1}
-                    className={`flex items-center gap-1.5 text-left text-[11.5px] font-medium leading-none tracking-normal transition-colors hover:text-white ${
+                    className={`flex items-center gap-1.5 text-left text-[12px] font-medium tracking-normal transition-colors hover:text-white ${
                       step1Done ? "text-emerald-400" : "text-white"
                     }`}
                   >
@@ -343,13 +438,15 @@ function OctaveloDemoSuccessPage() {
                     >
                       {step1Done ? <Check className="h-2.5 w-2.5" /> : "১"}
                     </span>
-                    <span className="truncate">ই-বুক ডাউনলোড</span>
+                    <span className="truncate py-0.5 leading-[1.5]">
+                      ই-বুক ডাউনলোড
+                    </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={scrollToStep2}
-                    className={`flex items-center gap-1.5 text-left text-[11.5px] font-medium leading-none tracking-normal transition-colors hover:text-white ${
+                    className={`flex items-center gap-1.5 text-left text-[12px] font-medium tracking-normal transition-colors hover:text-white ${
                       step2Done
                         ? "text-emerald-400"
                         : step1Done
@@ -368,7 +465,9 @@ function OctaveloDemoSuccessPage() {
                     >
                       {step2Done ? <Check className="h-2.5 w-2.5" /> : "২"}
                     </span>
-                    <span className="truncate">টেলিগ্রাম অ্যাক্সেস</span>
+                    <span className="truncate py-0.5 leading-[1.5]">
+                      টেলিগ্রাম অ্যাক্সেস
+                    </span>
                   </button>
                 </div>
               </div>
@@ -423,13 +522,13 @@ function OctaveloDemoSuccessPage() {
         <div className="mt-9 space-y-7 sm:mt-11 sm:space-y-8">
           {/* =========================================================
               পাস ০১: ই-বুক ডিজিটাল অ্যাক্সেস পাস
-              (ডার্ক অবসিডিয়ান + হালকা Octavelo ব্লু-সায়ান + মডার্ন আর্কিটেকচারাল গ্রিড + ডায়াগোনাল শাইন)
+              (ভেতরের গ্রাফিক্স ও শাইন ১০% কমিয়ে আরও সূক্ষ্ম ও মার্জিত করা হয়েছে)
              ========================================================= */}
           <section
             ref={step1Ref}
             className="relative rounded-[22px] border border-[#38BDF8]/28 shadow-[0_22px_55px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(147,197,253,0.22)] transition-colors duration-300 hover:border-[#38BDF8]/45 sm:rounded-[26px]"
           >
-            {/* ডার্ক অবসিডিয়ান + হালকা Octavelo ব্লু-সায়ান বেস ও মডার্ন আর্কিটেকচারাল গ্রিড টেক্সচার */}
+            {/* ডার্ক অবসিডিয়ান + হালকা Octavelo ব্লু-সায়ান বেস ও ১০% কম অপাসিটির আর্কিটেকচারাল গ্রিড */}
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px]"
               style={{
@@ -437,54 +536,50 @@ function OctaveloDemoSuccessPage() {
                   "linear-gradient(160deg, #091326 0%, #060B16 42%, #05060A 100%)",
               }}
             >
-              {/* ওপর থেকে নামা হালকা ও মার্জিত Octavelo ইলেকট্রিক ব্লু-সায়ান ওয়াশ */}
               <div
                 className="absolute inset-x-0 top-0 h-[260px]"
                 style={{
                   background:
-                    "radial-gradient(110% 82% at 50% -14%, rgba(0, 102, 255, 0.30) 0%, rgba(0, 180, 255, 0.14) 38%, rgba(8, 22, 48, 0.06) 68%, transparent 88%)",
+                    "radial-gradient(110% 82% at 50% -14%, rgba(0, 102, 255, 0.27) 0%, rgba(0, 180, 255, 0.12) 38%, rgba(8, 22, 48, 0.05) 68%, transparent 88%)",
                 }}
               />
 
-              {/* ভিন্ন মডার্ন টেক্সচার: সূক্ষ্ম আর্কিটেকচারাল স্কয়ার গ্রিড (ওপরের রিবড লাইন থেকে সম্পূর্ণ আলাদা) */}
+              {/* আর্কিটেকচারাল স্কয়ার গ্রিড (১০% কমানো হয়েছে: opacity-75) */}
               <div
-                className="absolute inset-0 opacity-85"
+                className="absolute inset-0 opacity-75"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to right, rgba(125, 211, 252, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(125, 211, 252, 0.055) 1px, transparent 1px)",
+                    "linear-gradient(to right, rgba(125, 211, 252, 0.048) 1px, transparent 1px), linear-gradient(to bottom, rgba(125, 211, 252, 0.048) 1px, transparent 1px)",
                   backgroundSize: "24px 24px",
                   maskImage:
-                    "radial-gradient(100% 90% at 50% 15%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.05) 92%)",
+                    "radial-gradient(100% 90% at 50% 15%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.04) 92%)",
                   WebkitMaskImage:
-                    "radial-gradient(100% 90% at 50% 15%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.05) 92%)",
+                    "radial-gradient(100% 90% at 50% 15%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.04) 92%)",
                 }}
               />
 
-              {/* মাঝখান দিয়ে যাওয়া ডায়াগোনাল মেটালিক লাইটিং শাইন (হালকা ব্লু-সায়ান টিন্টসহ) */}
+              {/* ডায়াগোনাল মেটালিক লাইটিং শাইন (১০% কমানো হয়েছে) */}
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(122deg, transparent 18%, rgba(0, 136, 255, 0.07) 39%, rgba(186, 230, 253, 0.14) 48%, rgba(0, 224, 255, 0.06) 56%, transparent 76%)",
+                    "linear-gradient(122deg, transparent 18%, rgba(0, 136, 255, 0.06) 39%, rgba(186, 230, 253, 0.12) 48%, rgba(0, 224, 255, 0.05) 56%, transparent 76%)",
                 }}
               />
 
-              {/* ডান-নিচের সূক্ষ্ম সায়ান কর্নার গ্লো */}
               <div
                 className="absolute -right-14 bottom-12 h-44 w-44 rounded-full blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(0, 168, 255, 0.16) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgba(0, 168, 255, 0.14) 0%, transparent 70%)",
                 }}
               />
 
-              {/* ওপরের শার্প Octavelo ব্লু-সায়ান রিম লাইন */}
-              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/75 to-transparent" />
+              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/70 to-transparent" />
             </div>
 
             {/* পাসের ওপরের অংশ */}
             <div className="relative z-10 px-4 pb-5 pt-4 sm:px-8 sm:pb-7 sm:pt-6">
-              {/* পাস হেডার স্ট্রিপ */}
               <div className="mb-4 flex items-center justify-between border-b border-sky-200/[0.1] pb-3 sm:mb-6 sm:pb-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] sm:h-2 sm:w-2" />
@@ -499,7 +594,6 @@ function OctaveloDemoSuccessPage() {
                   </span>
                 </div>
 
-                {/* ভেরিফাইড/আনলকড ব্যাজ সবুজ রাখা হয়েছে */}
                 <span
                   className="inline-flex items-center gap-1.5 rounded-[4px] border border-emerald-400/35 bg-emerald-500/18 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-emerald-200 uppercase sm:text-[10px]"
                   style={{
@@ -512,9 +606,8 @@ function OctaveloDemoSuccessPage() {
                 </span>
               </div>
 
-              {/* মোবাইল ও পিসি দুই জায়গাতেই পাশাপাশি লেআউট: বামে বইয়ের কভার, ডানে লেখা */}
+              {/* মোবাইল ও পিসি দুই জায়গাতেই পাশাপাশি লেআউট */}
               <div className="flex flex-row items-center gap-3.5 sm:gap-7">
-                {/* বাম পাশে ই-বুক কভার (মোবাইলে স্লিক ও কম্প্যাক্ট, পিসিতে আগের মতোই বড়) */}
                 <div className="relative shrink-0">
                   <div className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#0066FF]/22 blur-xl" />
                   <img
@@ -524,7 +617,6 @@ function OctaveloDemoSuccessPage() {
                   />
                 </div>
 
-                {/* ডান পাশে টেক্সট (মোবাইল ও পিসি দুটোতেই বাম-অ্যালাইনড) */}
                 <div className="min-w-0 flex-1 text-left">
                   <h2 className="text-[15.5px] font-semibold leading-[1.36] tracking-normal text-white sm:text-[22px]">
                     আপনার ডিজিটাল কপিটি সংগ্রহ করুন
@@ -534,7 +626,7 @@ function OctaveloDemoSuccessPage() {
                     ‘তর্কে জেতার সাইকোলজি: দ্য আল্টিমেট মাস্টারক্লাস’ বইটির পূর্ণাঙ্গ সংস্করণ আপনার জন্য প্রস্তুত। নিচের বাটনে ক্লিক করে আপনার কপিটি ডাউনলোড করুন এবং শুরু করুন প্রথম অধ্যায়।
                   </p>
 
-                  {/* ডেস্কটপে স্ট্যাটাস লাইনটি ডান কলামের নিচেই থাকবে */}
+                  {/* ডেস্কটপ স্ট্যাটাস লাইন */}
                   <div className="mt-5 hidden sm:block">
                     <div className="flex items-center justify-between text-[11px] font-medium text-[#93C5FD]/85">
                       <span
@@ -571,7 +663,7 @@ function OctaveloDemoSuccessPage() {
                 </div>
               </div>
 
-              {/* মোবাইলে স্ট্যাটাস লাইনটি কভার+টেক্সটের নিচে পুরো প্রস্থ জুড়ে পরিচ্ছন্নভাবে থাকবে */}
+              {/* মোবাইল স্ট্যাটাস লাইন */}
               <div className="mt-4 sm:hidden">
                 <div className="flex items-center justify-between text-[10px] font-medium text-[#93C5FD]/85">
                   <span
@@ -661,7 +753,6 @@ function OctaveloDemoSuccessPage() {
                   </p>
                 </div>
 
-                {/* ক্রিস্প বোল্ড গ্লোয়িং ডাউনলোড বাটন */}
                 <div className="group relative w-full sm:w-auto">
                   <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0052FF] via-[#0088FF] to-[#00D4FF] opacity-50 blur-lg transition-all duration-300 group-hover:opacity-85 group-hover:blur-xl" />
                   <a
@@ -694,7 +785,7 @@ function OctaveloDemoSuccessPage() {
 
           {/* =========================================================
               পাস ০২: প্রাইভেট টেলিগ্রাম VIP ইনভাইট পাস
-              (ডার্ক অবসিডিয়ান + টেলিগ্রাম ব্র্যান্ড ব্লু #2AABEE + মাইক্রো ডট-ম্যাট্রিক্স ও সিগন্যাল আর্ক + ডায়াগোনাল শাইন)
+              (ভেতরের গ্রাফিক্স ১০% কমানো + বাটন ও নিচের নোটের মাঝে স্পষ্ট ডিস্ট্যান্স)
              ========================================================= */}
           <section
             ref={step2Ref}
@@ -704,7 +795,7 @@ function OctaveloDemoSuccessPage() {
                 : "border-[#2AABEE]/30 shadow-[0_22px_55px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(186,230,253,0.22)] hover:border-[#2AABEE]/50"
             }`}
           >
-            {/* ডার্ক অবসিডিয়ান + টেলিগ্রাম স্কাই-ব্লু বেস ও ডট-ম্যাট্রিক্স + সিগন্যাল আর্ক টেক্সচার */}
+            {/* ডার্ক অবসিডিয়ান + টেলিগ্রাম স্কাই-ব্লু বেস ও ১০% কম অপাসিটির ডট-ম্যাট্রিক্স + সিগন্যাল আর্ক */}
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[26px]"
               style={{
@@ -712,32 +803,31 @@ function OctaveloDemoSuccessPage() {
                   "linear-gradient(160deg, #071726 0%, #060E18 42%, #05060A 100%)",
               }}
             >
-              {/* ওপর থেকে নামা সিগনেচার টেলিগ্রাম ব্লু (#2AABEE / #0088CC) লাইট ওয়াশ */}
               <div
                 className="absolute inset-x-0 top-0 h-[270px]"
                 style={{
                   background:
-                    "radial-gradient(112% 85% at 50% -14%, rgba(42, 171, 238, 0.34) 0%, rgba(0, 136, 204, 0.20) 38%, rgba(7, 30, 52, 0.08) 68%, transparent 88%)",
+                    "radial-gradient(112% 85% at 50% -14%, rgba(42, 171, 238, 0.30) 0%, rgba(0, 136, 204, 0.17) 38%, rgba(7, 30, 52, 0.06) 68%, transparent 88%)",
                 }}
               />
 
-              {/* ভিন্ন মডার্ন টেক্সচার ১: সূক্ষ্ম মাইক্রো ডট-ম্যাট্রিক্স (রিবড বা স্কয়ার গ্রিড থেকে একদম আলাদা) */}
+              {/* মাইক্রো ডট-ম্যাট্রিক্স (১০% কমানো হয়েছে: opacity-80) */}
               <div
-                className="absolute inset-0 opacity-90"
+                className="absolute inset-0 opacity-80"
                 style={{
                   backgroundImage:
-                    "radial-gradient(rgba(125, 211, 252, 0.14) 1px, transparent 1px)",
+                    "radial-gradient(rgba(125, 211, 252, 0.12) 1px, transparent 1px)",
                   backgroundSize: "16px 16px",
                   maskImage:
-                    "radial-gradient(95% 85% at 50% 18%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.04) 92%)",
+                    "radial-gradient(95% 85% at 50% 18%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.03) 92%)",
                   WebkitMaskImage:
-                    "radial-gradient(95% 85% at 50% 18%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.04) 92%)",
+                    "radial-gradient(95% 85% at 50% 18%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 55%, rgba(0,0,0,0.03) 92%)",
                 }}
               />
 
-              {/* ভিন্ন মডার্ন টেক্সচার ২: টেলিগ্রাম ব্রডকাস্ট সিগন্যাল কনসেন্ট্রিক আর্ক */}
+              {/* টেলিগ্রাম সিগন্যাল কনসেন্ট্রিক আর্ক (১০% কমানো হয়েছে: opacity-35) */}
               <svg
-                className="absolute -top-12 left-1/2 h-[300px] w-[520px] -translate-x-1/2 opacity-45"
+                className="absolute -top-12 left-1/2 h-[300px] w-[520px] -translate-x-1/2 opacity-35"
                 viewBox="0 0 520 300"
                 fill="none"
                 aria-hidden="true"
@@ -746,14 +836,14 @@ function OctaveloDemoSuccessPage() {
                   cx="260"
                   cy="70"
                   r="90"
-                  stroke="rgba(42, 171, 238, 0.22)"
+                  stroke="rgba(42, 171, 238, 0.2)"
                   strokeWidth="1"
                 />
                 <circle
                   cx="260"
                   cy="70"
                   r="155"
-                  stroke="rgba(42, 171, 238, 0.14)"
+                  stroke="rgba(42, 171, 238, 0.12)"
                   strokeWidth="1"
                   strokeDasharray="4 6"
                 />
@@ -761,36 +851,33 @@ function OctaveloDemoSuccessPage() {
                   cx="260"
                   cy="70"
                   r="225"
-                  stroke="rgba(56, 189, 248, 0.09)"
+                  stroke="rgba(56, 189, 248, 0.08)"
                   strokeWidth="1"
                 />
               </svg>
 
-              {/* মাঝখান দিয়ে যাওয়া ডায়াগোনাল মেটালিক লাইটিং শাইন (টেলিগ্রাম স্কাই টিন্টসহ) */}
+              {/* ডায়াগোনাল মেটালিক লাইটিং শাইন (১০% কমানো হয়েছে) */}
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(122deg, transparent 18%, rgba(42, 171, 238, 0.08) 39%, rgba(186, 230, 253, 0.15) 48%, rgba(0, 136, 204, 0.06) 56%, transparent 76%)",
+                    "linear-gradient(122deg, transparent 18%, rgba(42, 171, 238, 0.07) 39%, rgba(186, 230, 253, 0.13) 48%, rgba(0, 136, 204, 0.05) 56%, transparent 76%)",
                 }}
               />
 
-              {/* বাম-নিচের সূক্ষ্ম টেলিগ্রাম ব্লু কর্নার গ্লো */}
               <div
                 className="absolute -left-14 bottom-12 h-44 w-44 rounded-full blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(42, 171, 238, 0.18) 0%, transparent 70%)",
+                    "radial-gradient(circle, rgba(42, 171, 238, 0.15) 0%, transparent 70%)",
                 }}
               />
 
-              {/* ওপরের শার্প টেলিগ্রাম ব্লু রিম লাইন */}
-              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#2AABEE]/85 to-transparent" />
+              <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#2AABEE]/75 to-transparent" />
             </div>
 
             {/* পাসের ওপরের মূল অংশ */}
             <div className="relative z-10 px-4 pb-5 pt-4 sm:px-8 sm:pb-7 sm:pt-6">
-              {/* পাস হেডার স্ট্রিপ */}
               <div className="mb-4 flex items-center justify-between border-b border-[#2AABEE]/[0.14] pb-3 sm:mb-6 sm:pb-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#2AABEE] shadow-[0_0_8px_#2AABEE] sm:h-2 sm:w-2" />
@@ -825,7 +912,6 @@ function OctaveloDemoSuccessPage() {
                 </span>
               </div>
 
-              {/* টেলিগ্রাম আইকন + শিরোনাম */}
               <div className="flex items-start gap-3.5 text-left sm:flex-col sm:items-center sm:gap-0 sm:text-center">
                 <div className="relative mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center sm:mx-auto sm:mt-0 sm:h-12 sm:w-12">
                   <div className="pointer-events-none absolute -inset-2.5 rounded-full bg-[#2AABEE]/30 blur-lg" />
@@ -844,7 +930,6 @@ function OctaveloDemoSuccessPage() {
                 </div>
               </div>
 
-              {/* ৩টি বেনিফিট */}
               <div className="mx-auto mt-4 grid max-w-2xl grid-cols-1 divide-y divide-white/[0.07] rounded-xl border border-[#2AABEE]/[0.16] bg-[#040A12]/72 backdrop-blur-md sm:mt-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rounded-2xl sm:text-center">
                 <div className="flex items-start gap-2.5 px-3.5 py-3 text-left sm:block sm:px-3.5 sm:py-4 sm:text-center">
                   <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#2AABEE]/18 text-[#38BDF8] sm:hidden">
@@ -889,7 +974,6 @@ function OctaveloDemoSuccessPage() {
                 </div>
               </div>
 
-              {/* পাস স্ট্যাটাস লাইন */}
               <div className="mx-auto mt-4 max-w-2xl sm:mt-5">
                 <div className="flex items-center justify-between text-[10px] font-medium text-[#7DD3FC]/85 sm:text-[11px]">
                   <span
@@ -944,8 +1028,8 @@ function OctaveloDemoSuccessPage() {
               />
             </div>
 
-            {/* পাসের নিচের টিয়ার-অফ স্টাব */}
-            <div className="relative z-10 rounded-b-[21px] bg-[#040810]/88 px-4 py-4 sm:rounded-b-[25px] sm:px-8 sm:py-6">
+            {/* পাসের নিচের টিয়ার-অফ স্টাব (বাটন ও নিচের নোটের মাঝে স্পষ্ট ডিস্ট্যান্স) */}
+            <div className="relative z-10 rounded-b-[21px] bg-[#040810]/88 px-4 py-5 sm:rounded-b-[25px] sm:px-8 sm:py-6">
               <div className="flex flex-col items-center">
                 <div className="group relative w-full sm:w-auto">
                   <div className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#0088CC] via-[#2AABEE] to-[#38BDF8] opacity-55 blur-lg transition-all duration-300 group-hover:opacity-90 group-hover:blur-xl" />
@@ -971,7 +1055,8 @@ function OctaveloDemoSuccessPage() {
                   </a>
                 </div>
 
-                <p className="mt-3 max-w-md text-center text-[11.5px] leading-relaxed tracking-normal text-[#94A3B8] sm:mt-3.5 sm:text-[12px]">
+                {/* বাটনের গ্লো থেকে স্পষ্ট দূরত্বে (mt-6 sm:mt-7) */}
+                <p className="mt-6 max-w-md text-center text-[11.5px] leading-relaxed tracking-normal text-[#94A3B8] sm:mt-7 sm:text-[12.5px]">
                   পেজটি বন্ধ করলে এই এক্সক্লুসিভ ইনভাইট লিংকটি হারিয়ে যেতে পারে, তাই এখনই যুক্ত হয়ে নিন।
                 </p>
               </div>
@@ -987,9 +1072,9 @@ function OctaveloDemoSuccessPage() {
         </footer>
       </main>
 
-      {/* মোবাইল সম্পূর্ণ ফ্রোজেন সবুজ বটম প্রগ্রেস বার (অক্ষত) */}
-      <div className="fixed inset-x-4 bottom-3 z-40 sm:hidden">
-        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#070D0C]/95 px-3.5 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_22px_rgba(16,185,129,0.18),inset_0_1px_0_rgba(167,243,208,0.14)] backdrop-blur-2xl">
+      {/* মোবাইল সম্পূর্ণ ফ্রোজেন সবুজ বটম প্রগ্রেস বার (বাংলা মাত্রা ও ই-কার কাটা সম্পূর্ণ ফিক্স) */}
+      <div className="fixed inset-x-3.5 bottom-3 z-40 sm:hidden">
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-[#070D0C]/95 px-3 py-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_22px_rgba(16,185,129,0.18),inset_0_1px_0_rgba(167,243,208,0.14)] backdrop-blur-2xl">
           <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/50 to-transparent" />
 
           <div className="flex items-center justify-between gap-2">
@@ -1024,18 +1109,21 @@ function OctaveloDemoSuccessPage() {
             />
           </div>
 
-          <div className="mt-2 grid grid-cols-3 gap-1">
-            <div className="flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal text-emerald-400">
+          {/* flex + py-0.5 + leading-[1.5]: ওপরের মাত্রা ও ই-কার এক বিন্দুও কাটবে না */}
+          <div className="mt-2 flex items-center justify-between gap-1.5">
+            <div className="flex min-w-0 items-center gap-1 text-[10px] font-medium tracking-normal text-emerald-400">
               <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
                 <Check className="h-2.5 w-2.5" />
               </span>
-              <span className="truncate">পেমেন্ট সম্পন্ন</span>
+              <span className="whitespace-nowrap py-0.5 leading-[1.5]">
+                পেমেন্ট সম্পন্ন
+              </span>
             </div>
 
             <button
               type="button"
               onClick={scrollToStep1}
-              className={`flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal transition-colors ${
+              className={`flex min-w-0 items-center gap-1 text-[10px] font-medium tracking-normal transition-colors ${
                 step1Done ? "text-emerald-400" : "text-white"
               }`}
             >
@@ -1048,13 +1136,15 @@ function OctaveloDemoSuccessPage() {
               >
                 {step1Done ? <Check className="h-2.5 w-2.5" /> : "১"}
               </span>
-              <span className="truncate">ই-বুক ডাউনলোড</span>
+              <span className="whitespace-nowrap py-0.5 leading-[1.5]">
+                ই-বুক ডাউনলোড
+              </span>
             </button>
 
             <button
               type="button"
               onClick={scrollToStep2}
-              className={`flex items-center justify-center gap-1 text-[10px] font-medium leading-none tracking-normal transition-colors ${
+              className={`flex min-w-0 items-center gap-1 text-[10px] font-medium tracking-normal transition-colors ${
                 step2Done
                   ? "text-emerald-400"
                   : step1Done
@@ -1073,7 +1163,9 @@ function OctaveloDemoSuccessPage() {
               >
                 {step2Done ? <Check className="h-2.5 w-2.5" /> : "২"}
               </span>
-              <span className="truncate">টেলিগ্রাম অ্যাক্সেস</span>
+              <span className="whitespace-nowrap py-0.5 leading-[1.5]">
+                টেলিগ্রাম অ্যাক্সেস
+              </span>
             </button>
           </div>
         </div>
