@@ -33,6 +33,8 @@ function OctaveloLandingPage() {
   const [openChapter, setOpenChapter] = useState<number | null>(null);
   const [wantBonus, setWantBonus] = useState(true);
   const [isPixelLoaded, setIsPixelLoaded] = useState(false);
+  const [hasTrackedCheckout, setHasTrackedCheckout] = useState(false);
+const [hasTrackedPaymentInfo, setHasTrackedPaymentInfo] = useState(false);
   // Tiered Offer Countdown (Target: 11 Dec 2026, 00:00 BDT)
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
@@ -103,10 +105,19 @@ function OctaveloLandingPage() {
   }, [isPixelLoaded]);
 
   const handleOpenModal = () => {
-    initializePixelOnDemand();
-    setIsModalOpen(true);
-  };
+  initializePixelOnDemand();
+  setIsModalOpen(true);
 
+  if (!hasTrackedCheckout && typeof (window as any).fbq === "function") {
+    (window as any).fbq("track", "InitiateCheckout", {
+      value: Number(priceAmount) || 185,
+      currency: "BDT",
+      content_name: "Psychological Masterclass E-Book",
+      num_items: 1,
+    });
+    setHasTrackedCheckout(true);
+  }
+};
   const scrollToTOC = () => {
     document.getElementById('toc-section')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -128,7 +139,14 @@ function OctaveloLandingPage() {
     }
 
     setIsLoading(true);
-
+if (!hasTrackedPaymentInfo && typeof (window as any).fbq === "function") {
+  (window as any).fbq("track", "AddPaymentInfo", {
+    value: Number(priceAmount) || 185,
+    currency: "BDT",
+    content_name: "Psychological Masterclass E-Book",
+  });
+  setHasTrackedPaymentInfo(true);
+}
     try {
       const response = await fetch("https://rwyukqowwgauifisswpz.supabase.co/functions/v1/payment/create", {
         method: "POST",
